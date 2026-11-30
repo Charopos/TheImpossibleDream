@@ -29,4 +29,5 @@
 #include "code\missing_organs.dm"
 #include "code\oxy_taper.dm"
 #include "code\deadite_undeath.dm"
+#include "code\npc_obstacle_bash.dm"
 #include "code\trait_descriptions.dm"
