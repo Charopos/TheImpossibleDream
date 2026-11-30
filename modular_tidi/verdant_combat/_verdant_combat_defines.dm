@@ -393,3 +393,4 @@
 #define BB_OBSTACLE_BASH_TARGET "bb_obstacle_bash_target"
 #define BB_OBSTACLE_BASH_UNTIL "bb_obstacle_bash_until"
 #define OBSTACLE_BASH_TARGET_MEMORY (5 SECONDS)
+#define SWIFT_PARRY_SPEED_SCALE 0.375
