@@ -358,6 +358,17 @@
 		if(attacker_weapon)
 			if(attack_intent.sharpness_penalty)
 				attacker_weapon.remove_bintegrity(attack_intent.sharpness_penalty)
+			if((attacker_weapon.wbalance == WBALANCE_SWIFT) && (user.STASPD > src.STASPD) && !HAS_TRAIT(attacker, TRAIT_FREEBLADE))
+				var/spdmod = ((user.STASPD - src.STASPD) * 2)
+				var/permod = ((src.STAPER - user.STAPER) * 2)
+				var/intmod = floor((src.STAINT - user.STAINT) * 0.6)
+				if(mind)
+					if(permod > 0)
+						spdmod -= permod
+					if(intmod > 0)
+						spdmod -= intmod
+					spdmod = clamp(spdmod, 0, 6)
+				atk_roll += spdmod
 
 	if(has_status_effect(/datum/status_effect/buff/weapon_binded))
 		def_roll += 4
