@@ -71,7 +71,10 @@
 		if(!cf.ephemeral && mind)
 			cf.flaw_on_life(src)
 	if(health <= 0)
-		adjustOxyLoss(0.5)
+		// [SURREALIS-EDIT] - VRCOMBAT
+		// adjustOxyLoss(0.5) // SURREALIS-EDIT - ORIGINAL
+		adjust_dying_oxyloss(0.5)
+		// [/SURREALIS-EDIT]
 	if(!client && !ai_controller && !HAS_TRAIT(src, TRAIT_NOSLEEP))
 		if(mob_timers["slo"])
 			if(world.time > mob_timers["slo"] + 90 SECONDS)
@@ -338,7 +341,10 @@
 		return
 
 	if(we_breath)
-		adjustOxyLoss(8)
+		// [SURREALIS-EDIT] - VRCOMBAT
+		// adjustOxyLoss(8) // SURREALIS-EDIT - ORIGINAL
+		adjust_dying_oxyloss(8)
+		// [/SURREALIS-EDIT]
 		Unconscious(80)
 	// Tissues die without blood circulation
 	adjustBruteLoss(2)

@@ -25,6 +25,7 @@
 	// [SURREALIS-ADD] - VRCOMBAT
 	var/choke_oxyloss = 0
 	var/choke_oxy_active = FALSE
+	var/choked_last_tick = FALSE
 	// [/SURREALIS-ADD]
 	var/toxloss = 0		//Toxic damage caused by being poisoned or radiated
 	var/fireloss = 0	//Burn damage caused by being way too hot, too cold or burnt.

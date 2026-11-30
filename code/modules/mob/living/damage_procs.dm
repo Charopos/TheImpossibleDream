@@ -221,6 +221,8 @@
 
 // [SURREALIS-ADD] - VRCOMBAT
 /mob/living/proc/adjustChokeOxyLoss(amount, updating_health = TRUE, forced = FALSE)
+	if(amount > 0)
+		amount *= dying_oxy_mult()
 	var/before = oxyloss
 	. = adjustOxyLoss(amount, updating_health, forced)
 	if(amount <= 0)
@@ -235,6 +237,7 @@
 		var/heal = min(CHOKE_OXY_RECOVERY_PER_TICK, choke_oxyloss)
 		choke_oxyloss -= heal
 		adjustOxyLoss(-heal)
+	choked_last_tick = choke_oxy_active
 	choke_oxy_active = FALSE
 
 // [/SURREALIS-ADD]

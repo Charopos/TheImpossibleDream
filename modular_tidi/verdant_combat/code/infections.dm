@@ -336,3 +336,30 @@ GLOBAL_LIST_INIT(filthy_weapon_types, typecacheof(list(
 				chance -= min((owner.STACON - 15) * 5, 25)
 			break
 	return clamp(chance, 0, 100)
+
+/datum/surgery_step/cauterize/proc/explain_infection_failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool)
+	var/obj/item/bodypart/bodypart = target.get_bodypart(check_zone(target_zone))
+	if(!bodypart?.has_wound(/datum/wound/infection))
+		return null
+	if(!user.Adjacent(target))
+		return "I need to be next to [target]."
+	if(!tool_check(user, tool))
+		return "[tool] isn't hot enough to sear the infection. It needs to be burning."
+	if(possible_locs && !(target_zone in possible_locs))
+		return "I can't sear that spot. I should aim at the limb itself."
+	if(skill_used && skill_min && user.get_skill_level(skill_used) < skill_min)
+		return "I don't know enough medicine to sear out an infection."
+	if(!self_operable && user == target)
+		return "I can't do this to myself."
+	if(lying_required && (target.mobility_flags & MOBILITY_STAND))
+		return "[target] needs to be lying down."
+	if(bodypart.skeletonized)
+		return "There's no flesh left on [target == user ? "my" : "[target]'s"] [bodypart.name] to sear."
+	var/bodypart_flags = bodypart.get_surgery_flags()
+	if((surgery_flags & bodypart_flags) != surgery_flags || (surgery_flags_blocked & bodypart_flags))
+		return "Fire won't take to [target == user ? "my" : "[target]'s"] [bodypart.name]."
+	if(!ignore_clothes && !get_location_accessible(target, target_zone || bodypart.body_zone))
+		return "Something is covering [target == user ? "my" : "[target]'s"] [bodypart.name]."
+	if(target_zone && LAZYACCESS(target.surgeries, target_zone))
+		return "Someone is already operating there."
+	return null
