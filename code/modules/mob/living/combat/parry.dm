@@ -368,7 +368,7 @@
 					if(intmod > 0)
 						spdmod -= intmod
 					spdmod = clamp(spdmod, 0, 6)
-				atk_roll += spdmod
+				atk_roll += round(spdmod * SWIFT_PARRY_SPEED_SCALE)
 
 	if(has_status_effect(/datum/status_effect/buff/weapon_binded))
 		def_roll += 4
