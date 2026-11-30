@@ -15,15 +15,6 @@ GLOBAL_LIST_INIT(skill_combat_bonus, list(0, 1, 2, 3, 5, 7, 9))
 		return GLOB.skill_combat_bonus[low + 1]
 	return floor(GLOB.skill_combat_bonus[low + 1] + (GLOB.skill_combat_bonus[low + 2] - GLOB.skill_combat_bonus[low + 1]) * (level - low))
 
-/mob/living/proc/weapon_stat_mod(obj/item/I, defending = FALSE)
-	var/str_mod = STAT_MOD(STASTR)
-	if(I && I.wbalance != WBALANCE_SWIFT)
-		return str_mod
-	return max(str_mod, STAT_MOD(defending ? STASPD : STAPER))
-
-/mob/living/simple_animal/weapon_stat_mod(obj/item/I, defending = FALSE)
-	return 0
-
 /proc/contest_won(natural, total, target, ties_win = FALSE)
 	if(natural >= 20)
 		return TRUE

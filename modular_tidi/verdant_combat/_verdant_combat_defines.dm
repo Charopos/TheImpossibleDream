@@ -389,7 +389,6 @@
 #define UNARMED_BARE_PARRY_PENALTY 4
 #define POINT_BLANK_PARRY_DC 20
 #define OPEN_FRACTURE_CHANCE 25
-#define OPEN_FRACTURE_BLEED_RATE 3
 #define NPC_UNARMED_OBSTACLE_MULT 2
 #define BB_OBSTACLE_BASH_TARGET "bb_obstacle_bash_target"
 #define BB_OBSTACLE_BASH_UNTIL "bb_obstacle_bash_until"

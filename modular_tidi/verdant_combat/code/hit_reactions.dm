@@ -111,7 +111,7 @@
 			skill_level = get_skill_level(/datum/skill/combat/unarmed)
 			if(!HAS_TRAIT(src, TRAIT_CIVILIZEDBARBARIAN))
 				skill_level = max(0, skill_level - 2)
-		parry_bonus = skill_combat_bonus(skill_level) + weapon_stat_mod(parry_weapon, TRUE)
+		parry_bonus = skill_combat_bonus(skill_level)
 	else if(d_intent == INTENT_DODGE && (mobility_flags & MOBILITY_STAND))
 		is_dodge_attempt = TRUE
 	if(!is_parry_attempt && !is_dodge_attempt)

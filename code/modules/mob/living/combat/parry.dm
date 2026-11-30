@@ -124,10 +124,10 @@
 		mainhand_buckler.bucklerskill(defender)
 
 	if(mainhand && mainhand.can_parry)
-		mainhand_defense += skill_combat_bonus(defender.get_wskill(mainhand)) + defender.weapon_stat_mod(mainhand, TRUE)
+		mainhand_defense += skill_combat_bonus(defender.get_wskill(mainhand))
 		mainhand_defense += floor(mainhand.wdefense_dynamic / 2)
 	if(offhand && offhand.can_parry)
-		offhand_defense += skill_combat_bonus(defender.get_wskill(offhand)) + defender.weapon_stat_mod(offhand, TRUE)
+		offhand_defense += skill_combat_bonus(defender.get_wskill(offhand))
 		offhand_defense += floor(offhand.wdefense_dynamic / 2)
 		// [/SURREALIS-EDIT]
 
@@ -335,7 +335,7 @@
 		unarmed_bandages = hand_item
 
 	var/def_roll = STATIC_DEFENSE_ROLL
-	var/unarmed_defense = skill_combat_bonus(unarmed_skill) + defender.weapon_stat_mod(null, TRUE)
+	var/unarmed_defense = skill_combat_bonus(unarmed_skill)
 	if(highest_defense <= unarmed_defense || !(mainhand?.can_parry || offhand?.can_parry))
 		defender_skill = unarmed_skill
 		def_roll += unarmed_defense
@@ -353,7 +353,7 @@
 	var/obj/item/attacker_weapon = attack_intent.masteritem
 	var/atk_natural = rand(1, 20)
 	attacker_skill = attacker_weapon ? attacker.get_wskill(attacker_weapon) : attacker.get_skill_level(/datum/skill/combat/unarmed)
-	var/atk_roll = atk_natural + skill_combat_bonus(attacker_skill) + attacker.weapon_stat_mod(attacker_weapon)
+	var/atk_roll = atk_natural + skill_combat_bonus(attacker_skill)
 	if(attacker.mind)
 		if(attacker_weapon)
 			if(attack_intent.sharpness_penalty)
