@@ -39,19 +39,12 @@
 				nuforce *= 1.1
 		if(nuforce < 10)
 			return 0
-		if(is_sharp)
-			probability = nuforce * (total_dam / max_damage)
-		else
-			if(brute_dam < max_damage)
-				return 0
-			if(damage_dealt < max_damage * 0.25)
-				return 0
-			probability = (damage_dealt / max_damage) * 30
+		probability = nuforce * (total_dam / max_damage)
 		var/multiplied = FALSE
-		if(is_blunt)
-			multiplied = HAS_TRAIT(src, TRAIT_BRITTLE) || HAS_TRAIT(owner, TRAIT_BRITTLE)
-		else
+		if(is_sharp)
 			multiplied = HAS_TRAIT(owner, TRAIT_EASYDECAPITATION) && zone_precise == BODY_ZONE_PRECISE_NECK
+		else
+			multiplied = HAS_TRAIT(src, TRAIT_BRITTLE) || HAS_TRAIT(owner, TRAIT_BRITTLE)
 		if(hard_dismember)
 			probability *= 0.25
 		else if(easy_dismember)
@@ -69,10 +62,8 @@
 		else if(easy_dismember)
 			probability *= 1.5
 
-	if(armor_block > 0 && raw_damage > 0)
-		if(damage_dealt < armor_block)
-			return 0
-		probability *= (1 - (armor_block / raw_damage)) ** 2
+	if(armor_block > 0)
+		probability *= (1 - min(armor_block, 100) / 100) ** 2
 	return probability
 
 /mob/living/proc/spawn_limbgore()

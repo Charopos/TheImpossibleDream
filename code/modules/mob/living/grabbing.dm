@@ -486,7 +486,8 @@
 				// [/SURREALIS-EDIT]
 				// [SURREALIS-EDIT] - VRCOMBAT
 				// if(M.compliance || prob(clamp((((4 + (((user.STASTR - M.STASTR)/2) + skill_diff)) * 10 + rand(-5, 5)) * combat_modifier), 5, 95))) // SURREALIS-EDIT - ORIGINAL
-				if(M.compliance || (get_stat_roll(user.STASTR) + skill_diff + round((combat_modifier-1)*10)) >= get_stat_roll(M.STASTR))
+				var/takedown_natural = rand(1, 20)
+				if(M.compliance || contest_won(takedown_natural, takedown_natural + STAT_MOD(user.STASTR) + (user.mind ? skill_combat_bonus(user.get_skill_level(/datum/skill/combat/wrestling)) : 0) + round((combat_modifier-1)*10), get_stat_target(M.STASTR, M.mind ? skill_combat_bonus(M.get_skill_level(/datum/skill/combat/wrestling)) : 0), TRUE))
 				// [/SURREALIS-EDIT]
 					M.visible_message(span_danger("[user] shoves [M] to the ground!"), \
 									span_userdanger("[user] shoves me to the ground!"), span_hear("I hear a sickening sound of pugilism!"), COMBAT_MESSAGE_RANGE)

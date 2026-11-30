@@ -31,6 +31,9 @@ Port of Verdant Retreat's combat, armor and health reworks to Surrealis: percent
 - `code/fatigue.dm`: handles skill-scaled energy cost of stamina use and battering (temporary stamina loss).
 - `code/fatigue_hud.dm`: handles an alpha mask for the stamina and energy bars. Displays battering as a red band rising from the bottom of the stamina bar.
 - `code/missing_organs.dm`: per-tick effects of missing organs moved here for the sake of decluttering.
+- `code/oxy_taper.dm`: dying oxygen loss slows near death unless the heart or brain is gone.
+- `code/open_fractures.dm`: fractures don't bleed and can break the skin as an open fracture.
+- `code/bandage_coverage.dm`: bandages only cover wounds that existed when applied.
 - `code/deadite_undeath.dm`: deadites only die when the brain is destroyed or the head comes off, and ignore wound, poison and blood loss debuffs.
 - `code/prevent_crits_values`: override values for armor crit protection types.
 - `code/retune_values`: override values for armor and weapons.

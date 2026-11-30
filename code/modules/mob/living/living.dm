@@ -323,7 +323,8 @@
 				statchance = 10
 			if(prob(statchance))
 			*/
-			if(get_stat_roll(STASTR) >= get_stat_roll(L.STASTR))
+			var/push_natural = rand(1, 20)
+			if(contest_won(push_natural, push_natural + STAT_MOD(STASTR), get_stat_target(L.STASTR), TRUE))
 			// [/SURREALIS-EDIT]
 				visible_message(span_info("[src] pushes [M]."))
 			else
