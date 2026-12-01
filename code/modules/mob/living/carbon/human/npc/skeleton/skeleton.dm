@@ -137,9 +137,17 @@ GLOBAL_LIST_INIT(skeleton_aggro, list(
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 	if(skel_untamable) //For Re-Factionised Groups
 		ADD_TRAIT(src, TRAIT_NOZIZORECRUIT, TRAIT_GENERIC)
+	// [SURREALIS-EDIT] - VRCOMBAT
+	// SURREALIS-EDIT - ORIGINAL
+	/*
 	if(skel_fragile)
 		ADD_TRAIT(src, TRAIT_CRITICAL_WEAKNESS, TRAIT_GENERIC)
 	else
+	*/
+	if(skel_fragile)
+		ADD_TRAIT(src, TRAIT_BRITTLE, TRAIT_GENERIC)
+	else
+	// [/SURREALIS-EDIT]
 		ADD_TRAIT(src, TRAIT_SELF_SUSTENANCE, TRAIT_GENERIC) // If not fragile, then you're summoned by a real antag
 		// Therefore you get the trait to grind up to Jman.
 
