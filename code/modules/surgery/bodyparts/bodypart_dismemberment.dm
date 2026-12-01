@@ -162,7 +162,7 @@
 			// we're greviously wounded OR we don't give a shit about two-stage death (guillotines, npcs, etc)
 			C.visible_message(span_danger("<B>[C] is [pick("BRUTALLY","VIOLENTLY","BLOODILY","MESSILY")] DECAPITATED!</B>"))
 	// [SURREALIS-ADD] - VRCOMBAT
-	else if(bclass in GLOB.fracture_bclasses)
+	else if(bclass in GLOB.crush_bclasses)
 		C.visible_message(span_danger("<B>[C]'s [src.name] EXPLODES into [pick("a shower of blood and bone", "a pile of gore", "chunks of minced meat")]!</B>"))
 	else if(bclass in GLOB.charring_bclasses)
 		C.visible_message(span_danger("<B>[C]'s [src.name] [pick("burns to ash", "disintegrates", "is vaporized")]!</B>"))
@@ -209,8 +209,7 @@
 			remove_wound(wound.type)
 
 	// [SURREALIS-ADD] - VRCOMBAT
-	var/static/list/crushing_classes = list(BCLASS_SMASH, BCLASS_BLUNT, BCLASS_PUNCH)
-	if(bclass in crushing_classes)
+	if(bclass in GLOB.crush_bclasses)
 		owner.spawn_limbgore()
 		var/turf/gore_location = C.loc
 		drop_limb(destroy = TRUE)

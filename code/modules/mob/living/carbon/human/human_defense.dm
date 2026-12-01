@@ -329,9 +329,19 @@
 	affecting = get_bodypart(check_zone(useder)) //precise attacks, on yourself or someone you are grabbing
 //	else
 //		affecting = get_bodypart_complex(user.used_intent.height2limb(user.aimheight)) //this proc picks a bodypart at random as long as it's in the height list
+	// [SURREALIS-EDIT] - VRCOMBAT
+	// SURREALIS-EDIT - ORIGINAL
+	/*
 	if(!affecting) //missing limb
 		to_chat(user, span_warning("Unfortunately, there's nothing there."))
 		return 0
+	*/
+	if(!affecting)
+		useder = BODY_ZONE_CHEST
+		affecting = get_bodypart(BODY_ZONE_CHEST)
+	if(!affecting)
+		return 0
+	// [/SURREALIS-EDIT]
 
 	SEND_SIGNAL(I, COMSIG_ITEM_ATTACK_ZONE, src, user, affecting)
 

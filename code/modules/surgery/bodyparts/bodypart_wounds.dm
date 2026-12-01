@@ -137,9 +137,12 @@
 	// for(var/datum/wound/wound in wounds)
 	// 	if(istype(wound, /datum/wound))
 	// 		bleed_rate += wound.bleed_rate*/
-	if(bandage && !HAS_BLOOD_DNA(bandage))
-		try_bandage_expire()
-		return 0
+	if(bandage && !HAS_BLOOD_DNA(bandage) && !try_bandage_expire())
+		var/uncovered_bleed = 0
+		for(var/datum/wound/wound as anything in wounds)
+			if(!wound.bandaged_over)
+				uncovered_bleed += wound.bleed_rate
+		return max(round(uncovered_bleed, 0.1), 0)
 	var/bleed_rate = bleeding
 	// [/SURREALIS-EDIT]
 	// [SURREALIS-ADD] - PLASMA_OPTS
@@ -1155,6 +1158,8 @@
 	bandage = new_bandage
 	new_bandage.forceMove(src)
 	// [SURREALIS-ADD] - VRCOMBAT
+	for(var/datum/wound/wound as anything in wounds)
+		wound.bandaged_over = TRUE
 	invalidate_owner_bleed_cache()
 	// [/SURREALIS-ADD]
 	var/datum/hud/hud_used = owner?.hud_used
@@ -1202,7 +1207,7 @@
 		plugged += embedded.embed_bleed_contribution
 	var/highest_bleed_rate = 0
 	for(var/datum/wound/wound as anything in wounds)
-		if(wound.is_hidden_bleed())
+		if(wound.is_hidden_bleed() || !wound.bandaged_over)
 			continue
 		var/wound_bleed = wound.bleed_rate
 		if(plugged && istype(wound, /datum/wound/dynamic/puncture))

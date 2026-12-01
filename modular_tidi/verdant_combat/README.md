@@ -31,7 +31,11 @@ Port of Verdant Retreat's combat, armor and health reworks to Surrealis: percent
 - `code/fatigue.dm`: handles skill-scaled energy cost of stamina use and battering (temporary stamina loss).
 - `code/fatigue_hud.dm`: handles an alpha mask for the stamina and energy bars. Displays battering as a red band rising from the bottom of the stamina bar.
 - `code/missing_organs.dm`: per-tick effects of missing organs moved here for the sake of decluttering.
+- `code/oxy_taper.dm`: dying oxygen loss slows near death unless the heart or brain is gone.
+- `code/open_fractures.dm`: fractures don't bleed and can cause a puncture where the bone breaks the skin.
+- `code/bandage_coverage.dm`: bandages only cover wounds that existed when applied.
 - `code/deadite_undeath.dm`: deadites only die when the brain is destroyed or the head comes off, and ignore wound, poison and blood loss debuffs.
+- `code/npc_obstacle_bash.dm`: unarmed human NPCs bash obstacles instead of knocking.
 - `code/prevent_crits_values`: override values for armor crit protection types.
 - `code/retune_values`: override values for armor and weapons.
 
@@ -379,3 +383,5 @@ Port of Verdant Retreat's combat, armor and health reworks to Surrealis: percent
 - `code/modules/mob/living/carbon/human/exercise.dm`: EDIT near `/mob/living/carbon/human/proc/execute_pushups`
 - `code/modules/roguetown/roguejobs/gravedigger/hole.dm`: EDIT near `/obj/structure/closet/dirthole/attackby`
 - `code/game/objects/structures/stairs.dm`: ADD near `/proc/movable_travel_z_level`
+- `code/datums/ai/subtrees/attack_obstacle_in_path.dm`: ADD near `/datum/ai_behavior/attack_obstructions/proc/attack_in_direction`
+- `code/datums/ai/behaviors/hostile/find_highest_aggro.dm`: EDIT near `/datum/ai_behavior/find_aggro_targets/perform`

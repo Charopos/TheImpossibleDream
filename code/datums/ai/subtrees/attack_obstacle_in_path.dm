@@ -69,6 +69,14 @@
 	for (var/obj/object as anything in next_step.contents)
 		if (!can_smash_object(basic_mob, object))
 			continue
+		// [SURREALIS-ADD] - VRCOMBAT
+		controller.set_blackboard_key(BB_OBSTACLE_BASH_TARGET, controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET])
+		controller.set_blackboard_key(BB_OBSTACLE_BASH_UNTIL, world.time + OBSTACLE_BASH_TARGET_MEMORY)
+		if(ishuman(basic_mob) && !basic_mob.get_active_held_item())
+			var/mob/living/carbon/human/unarmed_pawn = basic_mob
+			unarmed_pawn.unarmed_bash_obstacle(object)
+			return TRUE
+		// [/SURREALIS-ADD]
 		basic_mob.ClickOn(object, list())
 		return TRUE
 

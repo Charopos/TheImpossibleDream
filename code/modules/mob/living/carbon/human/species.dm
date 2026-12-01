@@ -1411,9 +1411,17 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 		var/obj/item/bodypart/affecting = target.get_bodypart(check_zone(selzone))
 
+		// [SURREALIS-EDIT] - VRCOMBAT
+		// SURREALIS-EDIT - ORIGINAL
+		/*
 		if(!affecting)
 			to_chat(user, span_warning("Unfortunately, there's nothing there."))
 			return 0
+		*/
+		if(!affecting)
+			selzone = BODY_ZONE_CHEST
+			affecting = target.get_bodypart(BODY_ZONE_CHEST)
+		// [/SURREALIS-EDIT]
 
 		if(!target.lying_attack_check(user))
 			return 0
@@ -1577,7 +1585,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 		// [SURREALIS-EDIT] - VRCOMBAT
 		// if(prob(30 + generic_stat_comparison(user.STASTR, target.STACON) ))//check if we actually shove them // SURREALIS-EDIT - ORIGINAL
-		if(get_stat_roll(user.STASTR) >= get_stat_roll(target.STACON) + 4)//check if we actually shove them
+		var/shove_natural = rand(1, 20)
+		if(contest_won(shove_natural, shove_natural + STAT_MOD(user.STASTR), get_stat_target(target.STACON) + 4, TRUE))//check if we actually shove them
 		// [/SURREALIS-EDIT]
 			//Thank you based whoneedsspace
 			target_collateral_mob = locate(/mob/living) in target_shove_turf.contents
@@ -1755,6 +1764,11 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				target.mind.attackedme[user.real_name] = world.time
 			var/selzone = user.zone_selected
 			var/obj/item/bodypart/affecting = target.get_bodypart(check_zone(selzone))
+			// [SURREALIS-ADD] - VRCOMBAT
+			if(!affecting)
+				selzone = BODY_ZONE_CHEST
+				affecting = target.get_bodypart(BODY_ZONE_CHEST)
+			// [/SURREALIS-ADD]
 			var/damage = user.get_punch_dmg() * 1.4
 			// [SURREALIS-EDIT] - VRCOMBAT
 			// SURREALIS-EDIT - ORIGINAL
@@ -1980,8 +1994,18 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	selzone = melee_accuracy_check(user.zone_selected, user, H, null, user.used_intent, I)
 	affecting = H.get_bodypart(check_zone(selzone))
 
+	// [SURREALIS-EDIT] - VRCOMBAT
+	// SURREALIS-EDIT - ORIGINAL
+	/*
 	if(!affecting)
 		return
+	*/
+	if(!affecting)
+		selzone = BODY_ZONE_CHEST
+		affecting = H.get_bodypart(BODY_ZONE_CHEST)
+	if(!affecting)
+		return
+	// [/SURREALIS-EDIT]
 
 	var/datum/status_effect/buff/clash/limbguard/LG = H.has_status_effect(/datum/status_effect/buff/clash/limbguard)
 	if(LG)
