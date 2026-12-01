@@ -147,6 +147,10 @@
 	if(item_flags & NOBLUDGEON)
 		return FALSE
 
+	// [SURREALIS-ADD] - VRCOMBAT
+	if(M == user && user.cmode)
+		return FALSE
+	// [/SURREALIS-ADD]
 	if(force && HAS_TRAIT(user, TRAIT_PACIFISM))
 		to_chat(user, span_warning("I don't want to harm other living beings!"))
 		return

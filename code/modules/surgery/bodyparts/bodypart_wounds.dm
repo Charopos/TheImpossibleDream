@@ -484,7 +484,7 @@
 
 	var/strong_bonus = istype(user?.rmb_intent, /datum/rmb_intent/strong) ? 10 : 0
 	var/aimed_bonus = istype(user?.rmb_intent, /datum/rmb_intent/aimed) ? 10 : 0
-	var/brittle = HAS_TRAIT(src, TRAIT_BRITTLE)
+	var/brittle = HAS_TRAIT(src, TRAIT_BRITTLE) || HAS_TRAIT(owner, TRAIT_BRITTLE)
 	var/ironman = HAS_TRAIT(owner, TRAIT_IRONMAN)
 
 	if(bclass in GLOB.dislocation_bclasses)
@@ -591,7 +591,7 @@
 
 	var/strong_bonus = istype(user?.rmb_intent, /datum/rmb_intent/strong) ? 10 : 0
 	var/aimed_bonus = istype(user?.rmb_intent, /datum/rmb_intent/aimed) ? 10 : 0
-	var/brittle_bonus = HAS_TRAIT(src, TRAIT_BRITTLE) ? 10 : 0
+	var/brittle_bonus = (HAS_TRAIT(src, TRAIT_BRITTLE) || HAS_TRAIT(owner, TRAIT_BRITTLE)) ? 10 : 0
 	var/ironman = HAS_TRAIT(owner, TRAIT_IRONMAN)
 
 	if((bclass in GLOB.cbt_classes) && (zone_precise == BODY_ZONE_PRECISE_GROIN))
@@ -1161,6 +1161,7 @@
 	for(var/datum/wound/wound as anything in wounds)
 		wound.bandaged_over = TRUE
 	invalidate_owner_bleed_cache()
+	on_bandage_applied(new_bandage)
 	// [/SURREALIS-ADD]
 	var/datum/hud/hud_used = owner?.hud_used
 	if(hud_used?.zone_select)

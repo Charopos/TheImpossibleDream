@@ -385,3 +385,12 @@ Port of Verdant Retreat's combat, armor and health reworks to Surrealis: percent
 - `code/game/objects/structures/stairs.dm`: ADD near `/proc/movable_travel_z_level`
 - `code/datums/ai/subtrees/attack_obstacle_in_path.dm`: ADD near `/datum/ai_behavior/attack_obstructions/proc/attack_in_direction`
 - `code/datums/ai/behaviors/hostile/find_highest_aggro.dm`: EDIT near `/datum/ai_behavior/find_aggro_targets/perform`
+- `code/modules/jobs/job_types/roguetown/adventurer/types/migrant/heartfelt/heartfelthand.dm`: EDIT near `/datum/advclass/heartfelt/hand/steward`
+- `code/modules/jobs/job_types/roguetown/adventurer/types/wretch/heretic_spellfist.dm`: EDIT near `/datum/advclass/wretch/heretic_spellfist`
+- `code/modules/jobs/job_types/roguetown/garrison/manatarms.dm`: EDIT near `/datum/advclass/manorguard/bailiff`
+- `code/modules/jobs/job_types/roguetown/sidefolk/mercenary/forlorn.dm`: EDIT near `/datum/advclass/mercenary/forlorn`
+- `code/modules/jobs/job_types/roguetown/sidefolk/mercenary/grenzelhoft.dm`: ADD near `/datum/outfit/job/roguetown/mercenary/grenzelhoft_crossbowman/pre_equip`, EDIT near `/datum/advclass/mercenary/grenzelhoft_mage`
+- `code/modules/mob/living/carbon/human/npc/skeleton/skeleton.dm`: EDIT near `/mob/living/carbon/human/species/skeleton/after_creation`
+- `code/modules/surgery/bodyparts/bodypart_examine.dm`: ADD near `/obj/item/bodypart/proc/inspect_limb`, EDIT near `/obj/item/bodypart/proc/get_injury_status`, EDIT near `/obj/item/bodypart/proc/inspect_limb`
+- `code/modules/jobs/job_types/roguetown/other/siege_skeleton.dm`: EDIT near `/datum/outfit/job/roguetown/greater_skeleton/siege_skeleton/pre_equip`
+- `code/modules/mob/living/carbon/human/npc/dwarfskeleton.dm`: EDIT near `/mob/living/carbon/human/species/dwarfskeleton/after_creation`

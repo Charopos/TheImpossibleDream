@@ -1318,6 +1318,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 /datum/species/proc/harm(mob/living/carbon/human/user, mob/living/carbon/human/target, datum/martial_art/attacker_style)
 	// [SURREALIS-ADD] - VRCOMBAT
 	set waitfor = FALSE
+	if(user == target && user.cmode)
+		return FALSE
 	// [/SURREALIS-ADD]
 	if(HAS_TRAIT(user, TRAIT_PACIFISM))
 		to_chat(user, span_warning("I don't want to harm [target]!"))
