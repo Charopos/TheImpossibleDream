@@ -219,6 +219,8 @@
 	#define CRIT_SPELL_MULT				0.5
 	/// Organ penetration chance multiplier for projectiles.
 	#define CRIT_PROJECTILE_ORGAN_MULT	0.5
+	/// Crit chance multiplier for crushing hits on a skeleton's bone.
+	#define CRIT_SKELETAL_CRUSH_MULT			1.75
 #endif
 
 #ifdef HUGBOX
