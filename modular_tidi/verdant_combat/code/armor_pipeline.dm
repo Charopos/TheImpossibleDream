@@ -134,7 +134,10 @@ GLOBAL_LIST_INIT(armor_type_by_bclass, list(
 				return BODY_ZONE_R_LEG
 	return def_zone
 
-/mob/living/carbon/human/proc/blunt_vital_bonus_applies(obj/item/used_weapon, mob/living/attacker)
+/mob/living/carbon/human/proc/blunt_vital_bonus_applies(obj/item/used_weapon, mob/living/attacker, def_zone)
+	var/obj/item/bodypart/struck = def_zone && get_bodypart(check_zone(def_zone))
+	if(struck?.is_skeletal_bone())
+		return FALSE
 	var/is_unarmed_weapon = FALSE
 	if(istype(used_weapon, /obj/item/rogueweapon))
 		var/obj/item/rogueweapon/RW = used_weapon
@@ -203,7 +206,7 @@ GLOBAL_LIST_INIT(armor_type_by_bclass, list(
 		playsound(loc, get_armor_sound(PLATEHIT, blade_dulling), 100)
 
 	var/blunt_applies = d_type == "blunt"
-	var/apply_vital_bonus = blunt_applies && blunt_vital_bonus_applies(used_weapon, attacker)
+	var/apply_vital_bonus = blunt_applies && blunt_vital_bonus_applies(used_weapon, attacker, def_zone)
 	var/no_crush = istype(used_weapon, /obj/projectile/magic)
 	var/list/covering = covering_armor(def_zone, d_type, armor_penetration, bypass_item, blunt_applies, TRUE, apply_vital_bonus, no_crush)
 	var/obj/item/clothing/used
