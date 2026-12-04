@@ -433,7 +433,7 @@
 			else if(istype(user.rmb_intent, /datum/rmb_intent/aimed))
 				used += 10
 		if(prob(used))
-			if(HAS_TRAIT(src, TRAIT_IRONMAN))
+			if(ARTIFICIAL_BODY(src)) // SURREALIS-EDIT - NEW_SPECIES
 				attempted_wounds += /datum/wound/integrity
 			else
 				attempted_wounds += /datum/wound/artery
@@ -442,7 +442,7 @@
 		if(user && istype(user.rmb_intent, /datum/rmb_intent/strong))
 			dam += 10
 		if(HAS_TRAIT(src, TRAIT_CRITICAL_WEAKNESS))
-			if(HAS_TRAIT(src, TRAIT_IRONMAN))
+			if(ARTIFICIAL_BODY(src)) // SURREALIS-EDIT - NEW_SPECIES
 				attempted_wounds += /datum/wound/integrity
 			else
 				attempted_wounds += /datum/wound/artery		//basically does sword-tier wounds.
@@ -485,7 +485,7 @@
 	var/strong_bonus = istype(user?.rmb_intent, /datum/rmb_intent/strong) ? 10 : 0
 	var/aimed_bonus = istype(user?.rmb_intent, /datum/rmb_intent/aimed) ? 10 : 0
 	var/brittle = HAS_TRAIT(src, TRAIT_BRITTLE)
-	var/ironman = HAS_TRAIT(owner, TRAIT_IRONMAN)
+	var/ironman = ARTIFICIAL_BODY(owner) // SURREALIS-EDIT - NEW_SPECIES
 
 	if(bclass in GLOB.dislocation_bclasses)
 		var/disloc_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = strong_bonus)
@@ -592,7 +592,7 @@
 	var/strong_bonus = istype(user?.rmb_intent, /datum/rmb_intent/strong) ? 10 : 0
 	var/aimed_bonus = istype(user?.rmb_intent, /datum/rmb_intent/aimed) ? 10 : 0
 	var/brittle_bonus = HAS_TRAIT(src, TRAIT_BRITTLE) ? 10 : 0
-	var/ironman = HAS_TRAIT(owner, TRAIT_IRONMAN)
+	var/ironman = ARTIFICIAL_BODY(owner) // SURREALIS-EDIT - NEW_SPECIES
 
 	if((bclass in GLOB.cbt_classes) && (zone_precise == BODY_ZONE_PRECISE_GROIN))
 		var/cbt_multiplier = (user && HAS_TRAIT(user, TRAIT_NUTCRACKER)) ? 2 : 1
@@ -626,15 +626,15 @@
 				used += 10
 		if(prob(used))
 			if(zone_precise == BODY_ZONE_PRECISE_STOMACH)
-				if(!HAS_TRAIT(owner, TRAIT_IRONMAN)) // pointless to disembowel them, as they don't die to tox anyway
+				if(!ARTIFICIAL_BODY(owner)) // pointless to disembowel them, as they don't die to tox anyway // SURREALIS-EDIT - NEW_SPECIES
 					attempted_wounds += /datum/wound/slash/disembowel
 			if(owner.has_wound(/datum/wound/fracture/chest) || (bclass in GLOB.artery_heart_bclasses) || HAS_TRAIT(owner, TRAIT_CRITICAL_WEAKNESS))
-				if(HAS_TRAIT(owner, TRAIT_IRONMAN))
+				if(ARTIFICIAL_BODY(owner)) // SURREALIS-EDIT - NEW_SPECIES
 					attempted_wounds += /datum/wound/integrity/chest
 				else
 					attempted_wounds += /datum/wound/artery/chest
 			else
-				if(HAS_TRAIT(owner, TRAIT_IRONMAN))
+				if(ARTIFICIAL_BODY(owner)) // SURREALIS-EDIT - NEW_SPECIES
 					attempted_wounds += /datum/wound/integrity
 				else
 					attempted_wounds += /datum/wound/artery
@@ -645,7 +645,7 @@
 				dam += 10
 		if(prob(used))
 			if(HAS_TRAIT(owner, TRAIT_CRITICAL_WEAKNESS))
-				if(HAS_TRAIT(owner, TRAIT_IRONMAN))
+				if(ARTIFICIAL_BODY(owner)) // SURREALIS-EDIT - NEW_SPECIES
 					attempted_wounds += /datum/wound/integrity/chest
 				else
 					attempted_wounds += /datum/wound/artery/chest
@@ -760,7 +760,7 @@
 					used += 10
 		var/artery_type = /datum/wound/artery
 		if(zone_precise == BODY_ZONE_PRECISE_NECK)
-			if(HAS_TRAIT(owner, TRAIT_IRONMAN))
+			if(ARTIFICIAL_BODY(owner)) // SURREALIS-EDIT - NEW_SPECIES
 				artery_type = /datum/wound/integrity/neck
 			else
 				artery_type = /datum/wound/artery/neck
@@ -1003,7 +1003,7 @@
 		var/artery_divisor = CRIT_ARTERY_DIVISOR
 		var/artery_threshold = CRIT_ARTERY_THRESHOLD
 		if(zone_precise == BODY_ZONE_PRECISE_NECK)
-			artery_type = HAS_TRAIT(owner, TRAIT_IRONMAN) ? /datum/wound/integrity/neck : /datum/wound/artery/neck
+			artery_type = ARTIFICIAL_BODY(owner) ? /datum/wound/integrity/neck : /datum/wound/artery/neck // SURREALIS-EDIT - NEW_SPECIES
 			artery_divisor = CRIT_ARTERY_NECK_DIVISOR
 			artery_threshold = CRIT_ARTERY_NECK_THRESHOLD
 		attempted_wounds += try_add_crit_wound(artery_type, damage_dividend, dam, resistance, artery_chance, artery_divisor, artery_threshold)
