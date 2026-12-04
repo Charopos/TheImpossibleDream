@@ -48,7 +48,7 @@
 		)
 	banned_traits = list(TRAIT_CRITICAL_RESISTANCE)
 	changesource_flags = MIRROR_BADMIN | WABBAJACK | MIRROR_MAGIC | MIRROR_PRIDE | RACE_SWAP | SLIME_EXTRACT
-	limbs_icon_m = 'modular_tidi/new_species/icons/doll_femme.dmi'
+	limbs_icon_m = 'modular_tidi/new_species/icons/doll_masc.dmi'
 	limbs_icon_f = 'modular_tidi/new_species/icons/doll_femme.dmi'
 	dam_icon = 'icons/roguetown/mob/bodies/dam/dam_male.dmi'
 	dam_icon_f = 'icons/roguetown/mob/bodies/dam/dam_female.dmi'
