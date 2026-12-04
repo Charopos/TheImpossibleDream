@@ -255,6 +255,10 @@
 			// bodypart.process_bandage(bodypart.bleeding) // SURREALIS-EDIT - ORIGINAL
 			bodypart.process_bandage()
 			// [/SURREALIS-EDIT]
+		// [SURREALIS-ADD] - VRCOMBAT
+		if(bodypart.bandage && HAS_BLOOD_DNA(bodypart.bandage))
+			bodypart.process_bloody_bandage()
+		// [/SURREALIS-ADD]
 	bleed_rate = get_bleed_rate() // expensive proc, but we zero it on bled-out mobs
 	if(HAS_TRAIT(src, TRAIT_ADRENALINE_RUSH))
 		bleed_rate = FALSE

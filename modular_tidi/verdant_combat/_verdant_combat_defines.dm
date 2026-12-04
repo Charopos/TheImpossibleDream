@@ -171,6 +171,13 @@
 #define INFECTION_FESTER_MIN_TIME (10 MINUTES)
 /// Longest time, before the CON modifier, for a fresh infection to fester, and for a corpse's flesh to become infected.
 #define INFECTION_FESTER_MAX_TIME (20 MINUTES)
+#define INFECTION_THROB_CHANCE 2
+#define INFECTION_THROB_PAIN 100
+#define INFECTION_THROB_MIN_TIME (3 SECONDS)
+#define INFECTION_THROB_MAX_TIME (6 SECONDS)
+#define BANDAGE_INFECTION_DC 15
+#define BANDAGE_RANCID_TIME (5 MINUTES)
+#define BANDAGE_SOAK_TICK_CAP (10 SECONDS)
 /// The corpse rot processor ticks every 30 seconds, so only a longer gap pauses a corpse's infection clocks.
 #define CORPSE_ROT_CLOCK_GAP (75 SECONDS)
 /// Time an NPC corpse stays bare bone before it crumbles to dust.
