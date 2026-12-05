@@ -77,3 +77,36 @@
 	if(target.stat != DEAD && !HAS_TRAIT(target, TRAIT_NOPAIN) && !target.has_status_effect(/datum/status_effect/buff/ozium))
 		target.emote("scream")
 	return TRUE
+
+/obj/item/bodypart/proc/miracle_regrow_flesh()
+	if(!skeletonized || !owner || (owner.mob_biotypes & MOB_UNDEAD))
+		return FALSE
+	var/datum/wound/infection/infection = has_wound(/datum/wound/infection)
+	if(!infection || infection.infection_stage < INFECTION_STAGE_SKELETAL)
+		return FALSE
+	var/datum/wound/flesh_graft/graft = has_wound(/datum/wound/flesh_graft)
+	if(graft)
+		qdel(graft)
+	cure_rot()
+	update_limb()
+	update_disabled()
+	owner.update_body()
+	owner.visible_message(span_green("Fresh flesh knits itself over the bare bone of [owner]'s [name]!"))
+	return TRUE
+
+/obj/item/bodypart/proc/miracle_restore_limb()
+	. = miracle_regrow_flesh()
+	if(!owner)
+		return
+	if(!skeletonized && has_wound(/datum/wound/infection) && !(owner.mob_biotypes & MOB_UNDEAD))
+		cure_rot()
+		update_limb()
+		update_disabled()
+		owner.update_body()
+		owner.visible_message(span_green("The rot in [owner]'s [name] withers away!"))
+		. = TRUE
+	for(var/obj/item/organ/organ as anything in owner.internal_organs)
+		if(check_zone(organ.zone) != body_zone || !organ.damage)
+			continue
+		organ.setOrganDamage(0)
+		. = TRUE

@@ -299,8 +299,14 @@
 		if(!do_after(owner, (delay - (0.5 SECONDS * HU.get_skill_level(associated_skill)))))
 			to_chat(owner, span_warning("We were interrupted!"))
 			return FALSE
+		// [SURREALIS-ADD] - VRCOMBAT
+		var/restored = affecting.miracle_restore_limb()
+		// [/SURREALIS-ADD]
 		var/foundwound = FALSE
-		if(length(affecting.wounds))
+		// [SURREALIS-EDIT] - VRCOMBAT
+		// if(length(affecting.wounds)) // SURREALIS-EDIT - ORIGINAL
+		if(length(affecting.wounds) || restored)
+		// [/SURREALIS-EDIT]
 			for(var/datum/wound/wound in affecting.wounds)
 				if(!isnull(wound) && wound.healable_by_miracles)
 					wound.heal_wound(wound.whp)

@@ -23,7 +23,7 @@ Port of Verdant Retreat's combat, armor and health reworks to Surrealis: percent
 - `code/upstream_features.dm`: A few misc. things like the giant weapon trait definition and effects and eyepatch vision effects and also harakiri with certain weapons, all ported from Scarlet Reach.
 - `code/crit_model.dm`: new crit chance calculation and thresholds, crit armor, scarring, stamina loss on some hits.
 - `code/lethal_wounds.dm`, `code/elemental_burns.dm`, `code/infections.dm`: new wound types and infections.
-- `code/rotten_flesh.dm`: excising rotten flesh, vermin stripping corpses and miracle-attached festering limbs.
+- `code/rotten_flesh.dm`: excising rotten flesh, vermin stripping corpses, miracle-attached festering limbs and Intervention restoring a limb's flesh, infection and organs.
 - `code/dismemberment.dm`: shared dismember probability and limb gore procs.
 - `code/burn_healing.dm`: burn treatments and recipes.
 - `code/construct_surgery.dm`: construct-only surgery steps ported from Scarlet Reach.
@@ -395,3 +395,4 @@ Port of Verdant Retreat's combat, armor and health reworks to Surrealis: percent
 - `code/modules/surgery/bodyparts/bodypart_examine.dm`: ADD near `/obj/item/bodypart/proc/inspect_limb`, EDIT near `/obj/item/bodypart/proc/get_injury_status`, EDIT near `/obj/item/bodypart/proc/inspect_limb`
 - `code/modules/jobs/job_types/roguetown/other/siege_skeleton.dm`: EDIT near `/datum/outfit/job/roguetown/greater_skeleton/siege_skeleton/pre_equip`
 - `code/modules/mob/living/carbon/human/npc/dwarfskeleton.dm`: EDIT near `/mob/living/carbon/human/species/dwarfskeleton/after_creation`
+- `code/modules/spells/roguetown/acolyte/general.dm`: ADD near `/datum/action/cooldown/spell/miracle/intervention/cast`, EDIT near `/datum/action/cooldown/spell/miracle/intervention/cast`
