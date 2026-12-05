@@ -954,6 +954,7 @@
 #include "code\datums\loadout\loadout_lowerwear.dm"
 #include "code\datums\loadout\loadout_miscellaneous.dm"
 #include "code\datums\loadout\loadout_outerwear.dm"
+#include "code\datums\loadout\loadout_reproduction.dm"
 #include "code\datums\loadout\loadout_tools.dm"
 #include "code\datums\loadout\loadout_triumph.dm"
 #include "code\datums\loadout\loadout_upperwear.dm"

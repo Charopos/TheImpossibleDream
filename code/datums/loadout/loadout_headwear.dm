@@ -522,3 +522,33 @@
 	path = /obj/item/clothing/head/roguetown/roguehood/pontifex
 	sort_category = "Headwear"
 	sub_category = "Hoods"
+
+/datum/loadout_item/briarthorns
+	name = "Briar Thorns"
+	path = /obj/item/clothing/head/roguetown/briarthorns
+	sort_category = "Headwear"
+	sub_category = "Flower Crowns"
+
+/datum/loadout_item/shawlhood
+	name = "Shawl (Hijab Variant)"
+	path = /obj/item/clothing/head/roguetown/roguehood/shawlhood
+	sort_category = "Headwear"
+	sub_category = "Hoods"
+
+/datum/loadout_item/articap
+	name = "Artificer's Cap"
+	path = /obj/item/clothing/head/roguetown/articap
+	sort_category = "Headwear"
+	sub_category = "Hats"
+
+/datum/loadout_item/brimmedhat
+	name = "Brimmed Hat"
+	path = /obj/item/clothing/head/roguetown/duelhat/donator_brimmedhat
+	sort_category = "Headwear"
+	sub_category = "Hats"
+
+/datum/loadout_item/mentorhat
+	name = "Worn Bamboo Hat"
+	path = /obj/item/clothing/head/roguetown/mentorhat/loadout
+	sort_category = "Headwear"
+	sub_category = "Hats"

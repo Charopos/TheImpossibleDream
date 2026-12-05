@@ -559,3 +559,53 @@
 	triumph_cost = 3
 	sort_category = "Triumphs"
 	sub_category = "Kits"
+
+/datum/loadout_item/royalsleeves
+	name = "Royal Sleeves"
+	path = /obj/item/clothing/wrists/roguetown/royalsleeves
+	triumph_cost = 1
+	sort_category = "Triumphs"
+	sub_category = "Attire"
+
+/datum/loadout_item/royalgown
+	name = "Royal Gown"
+	path = /obj/item/clothing/suit/roguetown/shirt/dress/royal
+	triumph_cost = 3
+	sort_category = "Triumphs"
+	sub_category = "Attire"
+
+/datum/loadout_item/triumph_ladycloak_long
+	name = "Ladylike Cloak, Long"
+	path = /obj/item/clothing/cloak/donator_rhynn
+	triumph_cost = 5
+	sort_category = "Triumphs"
+	sub_category = "Attire"
+
+/datum/loadout_item/shoulderguardstandalone
+	name = "Standalone Decoration, Shoulderguard"
+	path = /obj/item/clothing/cloak/tabard/stabard/donator_shoulderguard
+	triumph_cost = 3
+	sort_category = "Triumphs"
+	sub_category = "Attire"
+
+/datum/loadout_item/triumph_casedpack
+	name = "Cased Pack"
+	path = /obj/item/storage/backpack/rogue/backpack/case/donator_thistle
+	triumph_cost = 7
+	sort_category = "Triumphs"
+	sub_category = "Gear"
+
+/datum/loadout_item/triumph_lunchpouch
+	name = "Pouch of Luncheons"
+	path = /obj/item/storage/belt/rogue/pouch/triumphlunch
+	triumph_cost = 7
+	sort_category = "Triumphs"
+	sub_category = "Gear"
+
+/datum/loadout_item/triumph_fermented_crab
+	name = "Fermented Crab"
+	desc = "A man thinks he's done, drinks a mouthful of this. Five minutes later he's back in the race."
+	path = /obj/item/reagent_containers/glass/bottle/alchemical/fermented_crab
+	triumph_cost = 5
+	sort_category = "Triumphs"
+	sub_category = "Gear"

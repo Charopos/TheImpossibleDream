@@ -46,10 +46,13 @@ const ITEM_ICON_SIZE = 64;
 const DEFAULT_SUB_CATEGORY = 'General';
 
 /** Groups items by sub_category: groups A-Z with "General" last, items A-Z within each group. */
-const groupBySubCategory = (items: LoadoutItem[]) => {
+const groupBySubCategory = (items: LoadoutItem[], withCategory: boolean) => {
   const groups = new Map<string, LoadoutItem[]>();
   for (const item of items) {
-    const group = item.sub_category || DEFAULT_SUB_CATEGORY;
+    const subCategory = item.sub_category || DEFAULT_SUB_CATEGORY;
+    const group = withCategory
+      ? `${item.category} - ${subCategory}`
+      : subCategory;
     const list = groups.get(group);
     if (list) {
       list.push(item);
@@ -457,7 +460,7 @@ const LoadoutDisplay = () => {
     }
     return item.category === currentCategory;
   });
-  const itemGroups = groupBySubCategory(filteredItems);
+  const itemGroups = groupBySubCategory(filteredItems, !!search);
   const showGroupHeaders = itemGroups.length > 1;
 
   // Search results always show every group expanded.

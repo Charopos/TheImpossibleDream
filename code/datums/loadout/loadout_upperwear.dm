@@ -660,3 +660,51 @@
 	path = /obj/item/clothing/suit/roguetown/shirt/shadowshirt/elflock/loadout
 	sort_category = "Upperwear"
 	sub_category = "Shirts"
+
+/datum/loadout_item/feld_robe
+	name = "Feldsher's Robe"
+	path = /obj/item/clothing/suit/roguetown/shirt/robe/feld
+	sort_category = "Upperwear"
+	sub_category = "Robes"
+
+/datum/loadout_item/shortshirt
+	name = "Short-sleeved Shirt"
+	path = /obj/item/clothing/suit/roguetown/shirt/shortshirt
+	sort_category = "Upperwear"
+	sub_category = "Shirts"
+
+/datum/loadout_item/eastdobodecorated
+	name = "Decorated Dōbō Robe"
+	path = /obj/item/clothing/suit/roguetown/armor/basiceast/crafteast/loadout
+	sort_category = "Upperwear"
+	sub_category = "Robes"
+
+/datum/loadout_item/eastdoboold
+	name = "Floral Dōbō Robe"
+	path = /obj/item/clothing/suit/roguetown/shirt/dress/captainrobe
+	sort_category = "Upperwear"
+	sub_category = "Robes"
+
+/datum/loadout_item/captain_robe
+	name = "Captain's Robe"
+	path = /obj/item/clothing/suit/roguetown/shirt/dress/captainrobe/loadout
+	sort_category = "Upperwear"
+	sub_category = "Robes"
+
+/datum/loadout_item/lime_dress
+	name = "Noviciate Robe"
+	path = /obj/item/clothing/suit/roguetown/shirt/robe/limetease
+	sort_category = "Upperwear"
+	sub_category = "Robes"
+
+/datum/loadout_item/lime_dress_color
+	name = "Colorable Noviciate Robe"
+	path = /obj/item/clothing/suit/roguetown/shirt/robe/limetease/color
+	sort_category = "Upperwear"
+	sub_category = "Robes"
+
+/datum/loadout_item/squidqueen_longcoat_alt
+	name = "Enchanting Kit, Frayed Longcoat"
+	path = /obj/item/enchantingkit/squidqueen_longcoat_alt
+	sort_category = "Upperwear"
+	sub_category = "Coats & Jackets"

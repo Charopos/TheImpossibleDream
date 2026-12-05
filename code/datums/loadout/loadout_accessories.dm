@@ -661,3 +661,39 @@
 	path = /obj/item/perfume/myrrh
 	sort_category = "Accessories"
 	sub_category = "Perfumes"
+
+/datum/loadout_item/sashbelt
+	name = "Fine Sash"
+	path = /obj/item/storage/belt/rogue/leather/sash
+	sort_category = "Accessories"
+	sub_category = "Belts"
+
+/datum/loadout_item/belt_fur
+	name = "Belt of Caped Fur"
+	path = /obj/item/storage/belt/rogue/leather/donator_fur
+	sort_category = "Accessories"
+	sub_category = "Belts"
+
+/datum/loadout_item/belt_steel
+	name = "Belt of Maille"
+	path = /obj/item/storage/belt/rogue/leather/donator_steel
+	sort_category = "Accessories"
+	sub_category = "Belts"
+
+/datum/loadout_item/belt_steelgirdle
+	name = "Belted Plackart of Steel"
+	path = /obj/item/storage/belt/rogue/leather/donator_steelgirdle
+	sort_category = "Accessories"
+	sub_category = "Belts"
+
+/datum/loadout_item/jadehalfmask_donator
+	name = "Jade Halfask"
+	path = /obj/item/clothing/mask/rogue/facemask/donator
+	sort_category = "Accessories"
+	sub_category = "Masks & Eyewear"
+
+/datum/loadout_item/porcelainmask
+	name = "Porcelain Mask"
+	path = /obj/item/clothing/mask/rogue/iamcrystalclear
+	sort_category = "Accessories"
+	sub_category = "Masks & Eyewear"

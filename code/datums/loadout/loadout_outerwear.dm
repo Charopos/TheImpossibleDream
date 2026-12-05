@@ -510,3 +510,45 @@
 	path = /obj/item/clothing/cloak/tabard/stabard/donator_oathkeeper
 	sort_category = "Outerwear"
 	sub_category = "Tabards & Surcoats"
+
+/datum/loadout_item/tribalcloak
+	name = "Tribal Cloak"
+	path = /obj/item/clothing/cloak/tribal
+	sort_category = "Outerwear"
+	sub_category = "Cloaks"
+
+/datum/loadout_item/greatcoat
+	name = "Greatcoat"
+	path = /obj/item/clothing/cloak/donator_greatcoat
+	sort_category = "Outerwear"
+	sub_category = "Cloaks"
+
+/datum/loadout_item/greatcoat_dyeable
+	name = "Greatcoat, Dyeable"
+	path = /obj/item/clothing/cloak/donator_greatcoat/dyeable
+	sort_category = "Outerwear"
+	sub_category = "Cloaks"
+
+/datum/loadout_item/nero_woodlandcloak
+	name = "Woodland Mantle"
+	path = /obj/item/clothing/cloak/furcloak/woodland
+	sort_category = "Outerwear"
+	sub_category = "Cloaks"
+
+/datum/loadout_item/vakiova
+	name = "Gravetender Coat"
+	path = /obj/item/clothing/cloak/vaki_gravetender
+	sort_category = "Outerwear"
+	sub_category = "Cloaks"
+
+/datum/loadout_item/tyesca_cloak
+	name = "Freelancer's Cloak"
+	path = /obj/item/clothing/cloak/raincloak/tyesca
+	sort_category = "Outerwear"
+	sub_category = "Cloaks"
+
+/datum/loadout_item/kazegun_cloak
+	name = "Eastern Cloak"
+	path = /obj/item/clothing/cloak/eastcloak1
+	sort_category = "Outerwear"
+	sub_category = "Cloaks"

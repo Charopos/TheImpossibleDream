@@ -266,3 +266,9 @@
 	path = /obj/item/storage/roguebag
 	sort_category = "Tools"
 	sub_category = "General"
+
+/datum/loadout_item/bottle
+	name = "Bottle"
+	path = /obj/item/reagent_containers/glass/bottle
+	sort_category = "Tools"
+	sub_category = "General"
