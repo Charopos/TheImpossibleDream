@@ -164,10 +164,6 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	var/list/species_traits = list()
 	// generic traits tied to having the species
 	var/list/inherent_traits = list()
-	// [SURREALIS-ADD] - NEW_SPECIES
-	/// Traits that jobs and advclasses can never grant to this species.
-	var/list/banned_traits = list()
-	// [/SURREALIS-ADD]
 	var/inherent_biotypes = MOB_ORGANIC|MOB_HUMANOID
 	///List of factions the mob gain upon gaining this species.
 	var/list/inherent_factions

@@ -437,6 +437,8 @@
 	icon_state = "harpysong" //Pulsating heart energy thing.
 	not_held = TRUE
 
+#define MOVESPEED_ID_HARPY_FLIGHT "HARPY_FLIGHT_SPEEDMOD"
+
 /datum/status_effect/debuff/harpy_flight
 	id = "harpy_flight"
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/harpy_flight
@@ -463,10 +465,10 @@
 	harpy.drop_all_held_items()
 	if(istype(harpy_wings))
 		harpy.put_in_hands(harpy_wings.get_talons(), FALSE, FALSE, TRUE)
-	harpy.movement_type |= FLYING
-	harpy.dna.species.speedmod += 0.3
-	harpy.remove_movespeed_modifier(MOVESPEED_ID_LIVING_TURF_SPEEDMOD) // If they are slowed down (like being in water) remove it
-	harpy.add_movespeed_modifier(MOVESPEED_ID_SPECIES, TRUE, 100, override=TRUE, multiplicative_slowdown = harpy.dna.species.speedmod)
+	harpy.movement_type = (harpy.movement_type & ~GROUND) | FLYING
+	passtable_on(harpy, id)
+	harpy.remove_movespeed_modifier(MOVESPEED_ID_LIVING_TURF_SPEEDMOD)
+	harpy.add_movespeed_modifier(MOVESPEED_ID_HARPY_FLIGHT, TRUE, 100, override = TRUE, multiplicative_slowdown = 0.3)
 	harpy.apply_status_effect(/datum/status_effect/debuff/flight_sound_loop)
 	ADD_TRAIT(harpy, TRAIT_SPELLCOCKBLOCK, TRAIT_STATUS_EFFECT)
 	harpy.flying = TRUE
@@ -494,6 +496,10 @@
 		to_chat(harpy, span_bloody("Ha-ha, time to rest my wings!"))
 		harpy.remove_status_effect(/datum/status_effect/debuff/harpy_flight)
 		return
+	if(harpy.highest_ac_worn() != ARMOR_CLASS_NONE)
+		to_chat(harpy, span_bloody("THE ARMOR WEIGHS ME DOWN!"))
+		harpy.remove_status_effect(/datum/status_effect/debuff/harpy_flight)
+		return
 	if(harpy.mind)
 		harpy.mind.add_sleep_experience(/datum/skill/misc/athletics, (harpy.STAINT*0.03), FALSE)
 	if(!(harpy.mobility_flags & MOBILITY_STAND))
@@ -510,9 +516,9 @@
 	if(harpy.pulling)
 		harpy.stop_pulling()
 	harpy.remove_status_effect(/datum/status_effect/debuff/flight_sound_loop)
-	harpy.dna.species.speedmod -= 0.3
-	harpy.remove_movespeed_modifier(MOVESPEED_ID_SPECIES, TRUE)
-	harpy.movement_type &= ~FLYING
+	harpy.movement_type = (harpy.movement_type & ~FLYING) | GROUND
+	passtable_off(harpy, id)
+	harpy.remove_movespeed_modifier(MOVESPEED_ID_HARPY_FLIGHT)
 	harpy.flying = FALSE
 	remove_signals()
 	animate(harpy)
@@ -767,7 +773,7 @@
 		if(istype(I))
 			I.icon_state = null
 		target.apply_status_effect(/datum/status_effect/debuff/harpy_passenger)
-		user.buckle_mob(target, TRUE, TRUE, FALSE, 0, 0)
+		user.buckle_mob(target, TRUE, FALSE)
 	return ..()
 
 /datum/intent/wing/cut
@@ -1146,50 +1152,41 @@
 	if(!C.canZMove(direction, destination))
 		to_chat(C, span_red("I can't fly [direction == UP ? "up" : "down"] there!!"))
 		return TRUE
+
+	var/mob/living/carried = isliving(C.pulling) ? C.pulling : null
 	var/athletics_skill = max(C.get_skill_level(/datum/skill/misc/athletics), SKILL_LEVEL_NOVICE)
-	var/stamina_cost_final = round((10 - athletics_skill), 1)
-	var/mob/living/carried = C.pulling
+	var/stamina_cost = round(10 - athletics_skill, 1)
 	var/time_taken = 1.5 SECONDS
-	if(isliving(carried))
-		stamina_cost_final *= 2 //double our stamina cost if we're pulling someone with us
+	if(carried)
+		stamina_cost *= 2
 		time_taken *= 2
-	if(!do_after(C, time_taken))
+
+	if(!do_after(C, time_taken, extra_checks = CALLBACK(C, TYPE_PROC_REF(/mob/living/carbon/human, can_keep_flying_vertical), carried)))
 		return TRUE
-	if(!C.flying)
+	if(!C.canZMove(direction, destination))
+		to_chat(C, span_red("I can't fly [direction == UP ? "up" : "down"] there!!"))
 		return TRUE
-	if(isliving(carried))
+
+	if(carried)
 		carried.forceMove(destination)
 	C.forceMove(destination)
-	if(isliving(carried))
+	if(carried)
 		C.start_pulling(carried, state = 1, supress_message = TRUE)
 		if(C.pulling == carried)
-			C.buckle_mob(carried, TRUE, TRUE, FALSE, 0, 0)
-			var/obj/item/grabbing/I = C.get_inactive_held_item()
-			if(istype(I))
-				I.icon_state = null
-	C.stamina_add(stamina_cost_final)
+			C.buckle_mob(carried, TRUE, TRUE)
+			var/obj/item/grabbing/grab = C.get_inactive_held_item()
+			if(istype(grab))
+				grab.icon_state = null
+	C.stamina_add(stamina_cost)
 	to_chat(C, span_notice("I fly [direction == UP ? "upwards" : "downwards"]."))
 	return TRUE
 
-/mob/living/update_turf_movespeed(turf/open/T)
-	if(is_harpy_airborne())
-		remove_movespeed_modifier(MOVESPEED_ID_LIVING_TURF_SPEEDMOD)
-		return
-	return ..()
-
-/obj/structure/table/CanPass(atom/movable/mover, turf/target)
-	if(isliving(mover))
-		var/mob/living/L = mover
-		if(L.is_harpy_airborne())
-			return TRUE
-	return ..()
-
-/obj/structure/rack/CanPass(atom/movable/mover, turf/target)
-	if(isliving(mover))
-		var/mob/living/L = mover
-		if(L.is_harpy_airborne())
-			return TRUE
-	return ..()
+/mob/living/carbon/human/proc/can_keep_flying_vertical(mob/living/carried)
+	if(!flying)
+		return FALSE
+	if(!carried)
+		return TRUE
+	return !QDELETED(carried) && pulling == carried
 
 /obj/structure/fluff/railing/flown_over(atom/movable/mover)
 	if(isliving(mover))
@@ -1208,11 +1205,10 @@
 	return ..()
 
 /// Sleep mends the hide on a harpy's feet.
-/datum/status_effect/incapacitating/sleeping/tick()
+/datum/species/harpy/spec_life(mob/living/carbon/human/H)
 	. = ..()
-	if(!ishuman(owner))
+	if(!H.IsSleeping())
 		return
-	var/mob/living/carbon/human/H = owner
 	var/obj/item/clothing/suit/roguetown/armor/skin_armor/harpy_skin/skin = H.skin_armor
 	if(!istype(skin))
 		return

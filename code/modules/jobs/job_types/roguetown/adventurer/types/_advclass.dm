@@ -122,10 +122,6 @@
 				rogue_animal.friends |= H
 
 	for(var/trait in traits_applied)
-		// [SURREALIS-ADD] - NEW_SPECIES
-		if(trait in H.dna?.species?.banned_traits)
-			continue
-		// [/SURREALIS-ADD]
 		ADD_TRAIT(H, trait, ADVENTURER_TRAIT)
 
 	if(noble_income)

@@ -17,7 +17,9 @@
 		"Their limbs are brittle and easily lost, but any limb can be attached to them with ease, including their own.",
 		"A limb or head can be popped out of its socket by GRABbing it aggressively and TWISTing it, unless armor holds it in place. Heads take far longer to pop free.",
 		"Twisting the limbs of an unarmored doll does no damage, as they simply turn in their sockets.",
-		"Their wounds are those of a construct. Healing miracles, rest and medicine do nothing for them; they must be mended by another's hammer or mending magic. Their fragility requires another to repair them.",
+		"Their wounds open like flesh, and any critical wound shatters them outright. Healing miracles, rest and medicine do nothing for them; they must be mended by another's hammer or mending magic, as they cannot repair themselves.",
+		"Light wounds can be mended with just a hammer, but more severe injuries need a pair of tongs or a wrench held in the off hand for the hammer to work.",
+		"Cannot regain energy via campfire or potions. Meditation - or simply laying down - will recover their power.",
 		"Unlike other constructs, they cannot eat minerals, break stone or fell trees.",
 		"Cannot benefit from Critical Resistance, even when their role would grant it.",
 		"As products of witch-engineering, they carry an attunement for thaumaturgy. +1 Arcane and Reading. All dolls come with prestidigitation and 4 utility spell points. They cannot take the Arcyne Potential virtue.",
@@ -46,7 +48,6 @@
 		TRAIT_ZOMBIE_IMMUNE,
 		TRAIT_ARCYNE,
 		)
-	banned_traits = list(TRAIT_CRITICAL_RESISTANCE)
 	changesource_flags = MIRROR_BADMIN | WABBAJACK | MIRROR_MAGIC | MIRROR_PRIDE | RACE_SWAP | SLIME_EXTRACT
 	limbs_icon_m = 'modular_tidi/new_species/icons/doll_masc.dmi'
 	limbs_icon_f = 'modular_tidi/new_species/icons/doll_femme.dmi'
@@ -116,16 +117,27 @@
 	restricted_virtues = list(/datum/virtue/utility/noble, /datum/virtue/utility/hollow, /datum/virtue/combat/magical_potential)
 
 
-	mechanics_explanations = list("Their wounds cannot be mended with needles or surgery, but instead with mechanical repairs. Light wounds can be mended with just a hammer, but more severe injuries will require a pair of tongs or a wrench held in the off hand for the hammer to work.",
-		"Spells of mending can heal their wounds.",
-		"While on the brink of death, can be temporarily stabilized by sticks or rocks.",
-		"Can easily attach any prosthetic limbs to their bodies, including their own when they are lost.",
-		"Are unable to sleep, or regain energy via campfire or potions. Meditation - or simply laying down - will recover their power.")
 
 /datum/species/construct/metal/porcelain/New()
 	. = ..()
 	// The construct's own New() (modular_tidi/sexcon) appends customizers we already list.
 	customizers = uniqueList(customizers)
+
+/datum/species/construct/metal/porcelain/on_species_gain(mob/living/carbon/C, datum/species/old_species, datum/preferences/pref_load)
+	. = ..()
+	RegisterSignal(C, SIGNAL_ADDTRAIT(TRAIT_CRITICAL_RESISTANCE), PROC_REF(strip_critical_resistance))
+	strip_critical_resistance(C)
+
+/datum/species/construct/metal/porcelain/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
+	. = ..()
+	UnregisterSignal(C, SIGNAL_ADDTRAIT(TRAIT_CRITICAL_RESISTANCE))
+
+/datum/species/construct/metal/porcelain/proc/strip_critical_resistance(mob/living/carbon/source)
+	SIGNAL_HANDLER
+	var/list/sources = source.status_traits?[TRAIT_CRITICAL_RESISTANCE]
+	if(!length(sources))
+		return
+	REMOVE_TRAIT(source, TRAIT_CRITICAL_RESISTANCE, sources.Copy())
 
 /// Innate arcyne gift: the benefits of the Arcyne Potential virtue, without the virtue. Runs after jobs and advclasses set up mage spells, so it is never overwritten.
 /datum/species/construct/metal/porcelain/after_post_equipment(mob/living/carbon/human/H)

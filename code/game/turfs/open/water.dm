@@ -252,7 +252,7 @@
 			L.add_mob_blood(L)
 
 		// [SURREALIS-ADD] - NEW_SPECIES
-		if(L.is_harpy_airborne()) // birds fly over the water. May want to edit this later if I add, I dunno, bird people or let drakians/aasimar fly.
+		if(L.movement_type & FLYING)
 			return
 		// [/SURREALIS-ADD]
 		if(!(L.mobility_flags & MOBILITY_STAND) || water_level == 3)
