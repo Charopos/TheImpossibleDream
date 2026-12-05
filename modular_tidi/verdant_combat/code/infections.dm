@@ -172,6 +172,7 @@
 				to_chat(owner, span_userdanger("The flesh on my [bodypart_owner.name] has completely rotted away!"))
 				owner.visible_message(span_danger("[owner]'s [bodypart_owner.name] turns to bare bone!"))
 			bodypart_owner.skeletonize(!is_harmless() && (bodypart_owner.body_zone in GLOB.vital_body_zones))
+	can_cauterize = infection_stage < INFECTION_STAGE_NECROTIC
 	refresh_harm()
 
 /datum/wound/infection/proc/apply_stage_effects()
@@ -269,6 +270,9 @@
 		return FALSE
 	if(!user)
 		user = owner
+	if(infection_stage >= INFECTION_STAGE_NECROTIC)
+		to_chat(user, span_warning("The rot in [user == owner ? "my" : "[owner]'s"] [bodypart_owner.name] runs too deep to burn out. The flesh must be cut away."))
+		return FALSE
 	if(surgical)
 		to_chat(owner, span_notice("The surgical cautery burns away the infected tissue!"))
 		user.visible_message(span_danger("[user] cauterizes the infected tissue on [user == owner ? owner.p_their() : "[owner]'s"] [bodypart_owner.name]!"))

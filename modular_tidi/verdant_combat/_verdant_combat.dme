@@ -16,6 +16,7 @@
 #include "code\elemental_burns.dm"
 #include "code\infections.dm"
 #include "code\corpse_rot.dm"
+#include "code\rotten_flesh.dm"
 #include "code\dismemberment.dm"
 #include "code\burn_healing.dm"
 #include "code\construct_surgery.dm"

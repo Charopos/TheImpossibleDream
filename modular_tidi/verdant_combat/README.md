@@ -23,6 +23,7 @@ Port of Verdant Retreat's combat, armor and health reworks to Surrealis: percent
 - `code/upstream_features.dm`: A few misc. things like the giant weapon trait definition and effects and eyepatch vision effects and also harakiri with certain weapons, all ported from Scarlet Reach.
 - `code/crit_model.dm`: new crit chance calculation and thresholds, crit armor, scarring, stamina loss on some hits.
 - `code/lethal_wounds.dm`, `code/elemental_burns.dm`, `code/infections.dm`: new wound types and infections.
+- `code/rotten_flesh.dm`: excising rotten flesh, vermin stripping corpses and miracle-attached festering limbs.
 - `code/dismemberment.dm`: shared dismember probability and limb gore procs.
 - `code/burn_healing.dm`: burn treatments and recipes.
 - `code/construct_surgery.dm`: construct-only surgery steps ported from Scarlet Reach.
