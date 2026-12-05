@@ -2207,13 +2207,25 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	*/
 	if(affecting.should_dismember(user.used_intent?.blade_class, actual_damage, user, selzone, armor_block, raw_damage, I) && affecting.dismember(I.damtype, user.used_intent?.blade_class, user, selzone, vorpal = I.vorpal))
 	// [/SURREALIS-EDIT]
+		// [SURREALIS-EDIT] - VRCOMBAT
+		// SURREALIS-EDIT - ORIGINAL
+		/*
 		bloody = 1
 		I.add_mob_blood(H)
 		user.update_inv_hands()
+		*/
+		if(affecting.bleeds_on_hit())
+			bloody = 1
+			I.add_mob_blood(H)
+			user.update_inv_hands()
+		// [/SURREALIS-EDIT]
 		playsound(get_turf(H), I.get_dismember_sound(), 80, TRUE)
 
 	if(((I.damtype == BRUTE) && I.force && prob(25 + (I.force * 2))))
-		if(affecting.status == BODYPART_ORGANIC)
+		// [SURREALIS-EDIT] - VRCOMBAT
+		// if(affecting.status == BODYPART_ORGANIC) // SURREALIS-EDIT - ORIGINAL
+		if(affecting.bleeds_on_hit())
+		// [/SURREALIS-EDIT]
 			I.add_mob_blood(H)	//Make the weapon bloody, not the person.
 			user.update_inv_hands()
 			if(prob(I.force * 2) || bloody)	//blood spatter!
