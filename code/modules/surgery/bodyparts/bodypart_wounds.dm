@@ -492,7 +492,7 @@
 		attempted_wounds += try_add_crit_wound(brittle ? /datum/wound/fracture : /datum/wound/dislocation, damage_dividend, dam, resistance, disloc_chance, CRIT_LIMB_DISLOCATION_DIVISOR, CRIT_LIMB_DISLOCATION_THRESHOLD)
 
 	if(bclass in GLOB.fracture_bclasses)
-		var/frac_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = strong_bonus + (brittle ? 10 : 0))
+		var/frac_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = strong_bonus + (brittle ? 10 : 0), skeletal_crush = is_skeletal_crush(bclass))
 		var/frac_type = (damage_dividend >= CRIT_LIMB_FRACTURE_DIVISOR) ? /datum/wound/fracture : /datum/wound/dislocation
 		attempted_wounds += try_add_crit_wound(frac_type, damage_dividend, dam, resistance, frac_chance, CRIT_LIMB_DISLOCATION_DIVISOR, CRIT_LIMB_DISLOCATION_THRESHOLD)
 
@@ -848,7 +848,7 @@
 	*/
 
 	if((bclass in GLOB.fracture_bclasses) && (zone_precise != BODY_ZONE_PRECISE_STOMACH))
-		var/frac_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = strong_bonus + brittle_bonus)
+		var/frac_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = strong_bonus + brittle_bonus, skeletal_crush = is_skeletal_crush(bclass))
 		var/fracture_type = /datum/wound/fracture/chest
 		var/frac_divisor = CRIT_CHEST_FRACTURE_DIVISOR
 		var/frac_threshold = CRIT_CHEST_FRACTURE_THRESHOLD
@@ -898,7 +898,7 @@
 			attempted_wounds += organ_penetration_wound(zone_precise, 10)
 
 	if((bclass in GLOB.fracture_bclasses) && owner.has_wound(/datum/wound/fracture/chest) && (zone_precise == BODY_ZONE_CHEST))
-		var/blunt_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, base_multiplier = 18, resistance_penalty = 12, bonus = strong_bonus)
+		var/blunt_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, base_multiplier = 18, resistance_penalty = 12, bonus = strong_bonus, skeletal_crush = is_skeletal_crush(bclass))
 		if(check_crit_threshold(damage_dividend, dam, resistance, CRIT_CHEST_ORGAN_BLUNT_DIVISOR, CRIT_CHEST_ORGAN_BLUNT_THRESHOLD) && prob(blunt_chance))
 			var/organ_wound_type = organ_penetration_wound(BODY_ZONE_CHEST, 20)
 			if(organ_wound_type)
@@ -933,7 +933,7 @@
 	var/from_behind = user && (owner.dir == turn(get_dir(owner, user), 180))
 	var/strong_bonus = istype(user?.rmb_intent, /datum/rmb_intent/strong) ? 10 : 0
 	var/aimed_bonus = istype(user?.rmb_intent, /datum/rmb_intent/aimed) ? 10 : 0
-	var/brittle = HAS_TRAIT(src, TRAIT_BRITTLE)
+	var/brittle = HAS_TRAIT(src, TRAIT_BRITTLE) || HAS_TRAIT(owner, TRAIT_BRITTLE)
 	var/sneak_bonus = (user?.m_intent == MOVE_INTENT_SNEAK) ? 10 : 0
 	var/is_construct = isconstruct(owner)
 
@@ -945,7 +945,7 @@
 				attempted_wounds += /datum/wound/dislocation/neck
 
 	if(bclass in GLOB.fracture_bclasses)
-		var/frac_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = (brittle ? 20 : 0) + strong_bonus + sneak_bonus)
+		var/frac_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = (brittle ? 20 : 0) + strong_bonus + sneak_bonus, skeletal_crush = is_skeletal_crush(bclass))
 		if(!owner.stat && !resistance && (zone_precise in knockout_zones) && (bclass != BCLASS_CHOP && bclass != BCLASS_PIERCE) && prob(frac_chance))
 			owner.next_attack_msg += " <span class='crit'><b>Critical hit!</b> [owner] is knocked out[from_behind ? " FROM BEHIND" : ""]!</span>"
 			owner.flash_fullscreen("whiteflash3")
@@ -1044,7 +1044,7 @@
 			attempted_wounds += /datum/wound/lethal/brain_penetration
 
 	if(!is_construct && (bclass in GLOB.fracture_bclasses) && owner.has_wound(/datum/wound/fracture/head))
-		var/brain_blunt_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, resistance_penalty = 12, bonus = strong_bonus ? 12 : 0)
+		var/brain_blunt_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, resistance_penalty = 12, bonus = strong_bonus ? 12 : 0, skeletal_crush = is_skeletal_crush(bclass))
 		if(check_crit_threshold(damage_dividend, dam, resistance, CRIT_BRAIN_BLUNT_DIVISOR, CRIT_BRAIN_BLUNT_THRESHOLD) && prob(brain_blunt_chance) && owner.getorganslot(ORGAN_SLOT_BRAIN))
 			var/datum/wound/lethal/brain_penetration/bone_frag_wound = new /datum/wound/lethal/brain_penetration(dam)
 			bone_frag_wound.from_fracture = TRUE

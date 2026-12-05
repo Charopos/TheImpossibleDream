@@ -129,7 +129,10 @@
 		affecting.add_wound(dismember_wound)
 	else if(affecting && dismember_wound && isooze(C))
 		C.visible_message(span_danger("[C]'s wound closes rapidly to stem the flow of plasm."))
-	playsound(C, pick(dismemsound), 50, FALSE, -1)
+	// [SURREALIS-EDIT] - VRCOMBAT
+	// playsound(C, pick(dismemsound), 50, FALSE, -1) // SURREALIS-EDIT - ORIGINAL
+	playsound(C, (bclass in GLOB.crush_bclasses) ? crush_sound() : pick(dismemsound), 50, FALSE, -1)
+	// [/SURREALIS-EDIT]
 
 	var/stress2give = /datum/stressevent/viewdismember
 	var/guillotine_execution = FALSE
@@ -160,10 +163,13 @@
 				return
 		else
 			// we're greviously wounded OR we don't give a shit about two-stage death (guillotines, npcs, etc)
-			C.visible_message(span_danger("<B>[C] is [pick("BRUTALLY","VIOLENTLY","BLOODILY","MESSILY")] DECAPITATED!</B>"))
+			// [SURREALIS-EDIT] - VRCOMBAT
+			// C.visible_message(span_danger("<B>[C] is [pick("BRUTALLY","VIOLENTLY","BLOODILY","MESSILY")] DECAPITATED!</B>")) // SURREALIS-EDIT - ORIGINAL
+			C.visible_message(span_danger("<B>[C] is [decapitation_adverb()] DECAPITATED!</B>"))
+			// [/SURREALIS-EDIT]
 	// [SURREALIS-ADD] - VRCOMBAT
 	else if(bclass in GLOB.crush_bclasses)
-		C.visible_message(span_danger("<B>[C]'s [src.name] EXPLODES into [pick("a shower of blood and bone", "a pile of gore", "chunks of minced meat")]!</B>"))
+		announce_crush(C)
 	else if(bclass in GLOB.charring_bclasses)
 		C.visible_message(span_danger("<B>[C]'s [src.name] [pick("burns to ash", "disintegrates", "is vaporized")]!</B>"))
 	// [/SURREALIS-ADD]
@@ -210,11 +216,7 @@
 
 	// [SURREALIS-ADD] - VRCOMBAT
 	if(bclass in GLOB.crush_bclasses)
-		owner.spawn_limbgore()
-		var/turf/gore_location = C.loc
-		drop_limb(destroy = TRUE)
-		if(istype(gore_location))
-			C.add_splatter_floor(gore_location)
+		pulp(C)
 		return TRUE
 	// [/SURREALIS-ADD]
 
