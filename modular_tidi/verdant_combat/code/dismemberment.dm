@@ -75,6 +75,14 @@
 /obj/item/bodypart/proc/crush_sound()
 	return skeletonized ? "fracturedry" : pick(dismemsound)
 
+/obj/item/bodypart/proc/decapitation_adverb()
+	var/mob/living/carbon/human/victim = owner
+	if(istype(victim) && victim.job == "Jester")
+		return pick("HILARIOUSLY", "HYSTERICALLY")
+	if(skeletonized)
+		return pick("BRUTALLY", "VIOLENTLY", "CLEANLY")
+	return pick("BRUTALLY", "VIOLENTLY", "BLOODILY", "MESSILY")
+
 /obj/item/bodypart/proc/announce_crush(mob/living/carbon/victim)
 	if(skeletonized)
 		victim.visible_message(span_danger("<B>[victim]'s [name] [pick("pops apart into dry splinters", "shatters into dust", "crumbles away to nothing")]!</B>"))

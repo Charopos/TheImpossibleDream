@@ -163,7 +163,10 @@
 				return
 		else
 			// we're greviously wounded OR we don't give a shit about two-stage death (guillotines, npcs, etc)
-			C.visible_message(span_danger("<B>[C] is [pick("BRUTALLY","VIOLENTLY","BLOODILY","MESSILY")] DECAPITATED!</B>"))
+			// [SURREALIS-EDIT] - VRCOMBAT
+			// C.visible_message(span_danger("<B>[C] is [pick("BRUTALLY","VIOLENTLY","BLOODILY","MESSILY")] DECAPITATED!</B>")) // SURREALIS-EDIT - ORIGINAL
+			C.visible_message(span_danger("<B>[C] is [decapitation_adverb()] DECAPITATED!</B>"))
+			// [/SURREALIS-EDIT]
 	// [SURREALIS-ADD] - VRCOMBAT
 	else if(bclass in GLOB.crush_bclasses)
 		announce_crush(C)
