@@ -635,10 +635,16 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		message = derpspeech(message, stuttering)
 
 	if(stuttering)
-		message = stutter(message)
+		// [SURREALIS-EDIT] - DRUNK_CHANGES
+		// message = stutter(message) // SURREALIS-EDIT - ORIGINAL
+		message = new_stutter(message)
+		// [/SURREALIS-EDIT]
 
 	if(slurring)
-		message = slur(message)
+		// [SURREALIS-EDIT] - DRUNK_CHANGES
+		// message = slur(message) // SURREALIS-EDIT - ORIGINAL
+		message = drunk_slur(message)
+		// [/SURREALIS-EDIT]
 
 	if(cultslurring)
 		message = cultslur(message)

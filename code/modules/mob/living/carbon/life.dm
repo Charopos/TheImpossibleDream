@@ -417,24 +417,32 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 		if(drunkenness >= 41)
 			if(prob(25))
 				confused += 2
-			Dizzy(10)
+			// [SURREALIS-EDIT] - DRUNK_CHANGES - Screen sway and blur in modular_tidi/drunk_changes replace dizziness and eye blur
+			// Dizzy(10) // SURREALIS-EDIT - ORIGINAL
+			// [/SURREALIS-EDIT]
 
 		if(drunkenness >= 51)
 			adjustToxLoss(1)
 			if(prob(3))
 				confused += 15
 				vomit() // vomiting clears toxloss, consider this a blessing
-			Dizzy(25)
+			// [SURREALIS-EDIT] - DRUNK_CHANGES
+			// Dizzy(25) // SURREALIS-EDIT - ORIGINAL
+			// [/SURREALIS-EDIT]
 
 		if(drunkenness >= 61)
 			adjustToxLoss(1)
-			if(prob(50))
-				blur_eyes(5)
+			// [SURREALIS-EDIT] - DRUNK_CHANGES
+			// if(prob(50)) // SURREALIS-EDIT - ORIGINAL
+			// 	blur_eyes(5) // SURREALIS-EDIT - ORIGINAL
+			// [/SURREALIS-EDIT]
 
 		if(drunkenness >= 71)
 			adjustToxLoss(1)
-			if(prob(10))
-				blur_eyes(5)
+			// [SURREALIS-EDIT] - DRUNK_CHANGES
+			// if(prob(10)) // SURREALIS-EDIT - ORIGINAL
+			// 	blur_eyes(5) // SURREALIS-EDIT - ORIGINAL
+			// [/SURREALIS-EDIT]
 
 		if(drunkenness >= 81)
 			adjustToxLoss(3)
