@@ -149,7 +149,7 @@
 	fixedeye = was_fixedeye
 	face_atom(target)
 	if(moved)
-		ai_controller?.advance_movement_cooldown()
+		ai_advance_movement_cooldown()
 	return TRUE
 
 /mob/proc/do_dodge(mob/user, turf/dodge_turf)
@@ -244,8 +244,6 @@
 				prob2defend = prob2defend - (attacker.get_wskill(attacker_intent?.masteritem, /datum/skill/combat/unarmed) * 10)
 				prob2defend = prob2defend + (defender_human.get_skill_level(/datum/skill/combat/unarmed) * 10)
 
-
-
 		if(HAS_TRAIT(user, TRAIT_CURSE_RAVOX))
 			prob2defend -= 40
 			ignore_DE_bonus = TRUE
@@ -307,6 +305,8 @@
 		var/atk_roll = atk_natural + STAT_MOD(attacker.STASPD)
 		if(defender_dodge_expert)
 			def_roll += 2
+		if(istype(defender_human.rmb_intent, /datum/rmb_intent/riposte))
+			def_roll += DEFEND_STANCE_ROLL_BONUS
 		if(I)
 			def_roll += dodge_weapon_modifier(attacker, defender_human, I, defender_dodge_expert)
 		else if(attacker_human?.used_intent?.unarmed)

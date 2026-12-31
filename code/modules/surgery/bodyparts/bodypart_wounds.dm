@@ -255,7 +255,7 @@
 				if(bclass != BCLASS_BURN)
 					human_owner.emote("paincrit", forced = TRUE)
 
-			if(user)
+			if(user?.client && owner.client)
 				// [SURREALIS-EDIT] - SEXCON - (New proc in modular_tidi/sexcon/code/overrides/addictions.dm)
 				// SURREALIS-EDIT - ORIGINAL
 				/*
@@ -295,7 +295,10 @@
 			visible_message(span_combatprimary("[src] is struck while vulnerable!"))
 			if(!do_crit)	//We aren't already screaming from a crit.
 				owner.emote("pain", forced = TRUE)
-
+// [SURREALIS-ADD] - SEXCON
+	if(owner.sexcon)
+		owner.sexcon.adjust_arousal_maso(dam/2)
+// [/SURREALIS-ADD]
 	return dynwound
 
 // [SURREALIS-EDIT] - VRCOMBAT
@@ -359,6 +362,7 @@
 	if(length(worsenable_wounds) && prob(clamp(50 + (length(same_type_wounds) - 1) * 10, 50, 90)))
 		var/datum/wound/dynamic/target = pick(worsenable_wounds)
 		target.upgrade(dam, armor)
+		knock_loose_bandage(target)
 		return target
 
 	var/datum/wound/dynamic/newwound = add_wound(woundtype, FALSE, FALSE, dam, user, weapon)
@@ -369,6 +373,7 @@
 	newwound.upgrade(dam, armor)
 	if(!istype(newwound, /datum/wound/dynamic/burn) && newwound.bleed_rate > 0)
 		check_wound_infection(newwound, user, weapon)
+	knock_loose_bandage(newwound)
 	for(var/datum/wound/dynamic/existing as anything in same_type_wounds)
 		if(existing.can_merge(newwound))
 			existing.merge_wound(newwound)
@@ -492,7 +497,7 @@
 		attempted_wounds += try_add_crit_wound(brittle ? /datum/wound/fracture : /datum/wound/dislocation, damage_dividend, dam, resistance, disloc_chance, CRIT_LIMB_DISLOCATION_DIVISOR, CRIT_LIMB_DISLOCATION_THRESHOLD)
 
 	if(bclass in GLOB.fracture_bclasses)
-		var/frac_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = strong_bonus + (brittle ? 10 : 0))
+		var/frac_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = strong_bonus + (brittle ? 10 : 0), skeletal_crush = is_skeletal_crush(bclass))
 		var/frac_type = (damage_dividend >= CRIT_LIMB_FRACTURE_DIVISOR) ? /datum/wound/fracture : /datum/wound/dislocation
 		attempted_wounds += try_add_crit_wound(frac_type, damage_dividend, dam, resistance, frac_chance, CRIT_LIMB_DISLOCATION_DIVISOR, CRIT_LIMB_DISLOCATION_THRESHOLD)
 
@@ -848,7 +853,7 @@
 	*/
 
 	if((bclass in GLOB.fracture_bclasses) && (zone_precise != BODY_ZONE_PRECISE_STOMACH))
-		var/frac_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = strong_bonus + brittle_bonus)
+		var/frac_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = strong_bonus + brittle_bonus, skeletal_crush = is_skeletal_crush(bclass))
 		var/fracture_type = /datum/wound/fracture/chest
 		var/frac_divisor = CRIT_CHEST_FRACTURE_DIVISOR
 		var/frac_threshold = CRIT_CHEST_FRACTURE_THRESHOLD
@@ -898,7 +903,7 @@
 			attempted_wounds += organ_penetration_wound(zone_precise, 10)
 
 	if((bclass in GLOB.fracture_bclasses) && owner.has_wound(/datum/wound/fracture/chest) && (zone_precise == BODY_ZONE_CHEST))
-		var/blunt_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, base_multiplier = 18, resistance_penalty = 12, bonus = strong_bonus)
+		var/blunt_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, base_multiplier = 18, resistance_penalty = 12, bonus = strong_bonus, skeletal_crush = is_skeletal_crush(bclass))
 		if(check_crit_threshold(damage_dividend, dam, resistance, CRIT_CHEST_ORGAN_BLUNT_DIVISOR, CRIT_CHEST_ORGAN_BLUNT_THRESHOLD) && prob(blunt_chance))
 			var/organ_wound_type = organ_penetration_wound(BODY_ZONE_CHEST, 20)
 			if(organ_wound_type)
@@ -933,7 +938,7 @@
 	var/from_behind = user && (owner.dir == turn(get_dir(owner, user), 180))
 	var/strong_bonus = istype(user?.rmb_intent, /datum/rmb_intent/strong) ? 10 : 0
 	var/aimed_bonus = istype(user?.rmb_intent, /datum/rmb_intent/aimed) ? 10 : 0
-	var/brittle = HAS_TRAIT(src, TRAIT_BRITTLE)
+	var/brittle = HAS_TRAIT(src, TRAIT_BRITTLE) || HAS_TRAIT(owner, TRAIT_BRITTLE)
 	var/sneak_bonus = (user?.m_intent == MOVE_INTENT_SNEAK) ? 10 : 0
 	var/is_construct = isconstruct(owner)
 
@@ -945,7 +950,7 @@
 				attempted_wounds += /datum/wound/dislocation/neck
 
 	if(bclass in GLOB.fracture_bclasses)
-		var/frac_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = (brittle ? 20 : 0) + strong_bonus + sneak_bonus)
+		var/frac_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, bonus = (brittle ? 20 : 0) + strong_bonus + sneak_bonus, skeletal_crush = is_skeletal_crush(bclass))
 		if(!owner.stat && !resistance && (zone_precise in knockout_zones) && (bclass != BCLASS_CHOP && bclass != BCLASS_PIERCE) && prob(frac_chance))
 			owner.next_attack_msg += " <span class='crit'><b>Critical hit!</b> [owner] is knocked out[from_behind ? " FROM BEHIND" : ""]!</span>"
 			owner.flash_fullscreen("whiteflash3")
@@ -992,7 +997,7 @@
 				attempted_wounds += dislocation_type
 			if(is_lethal_fracture)
 				var/datum/wound/fracture/lethal_fracture = new fracture_type()
-				lethal_fracture.death_probability = calculate_lethal_death_chance(raw_damage, armor_block, user)
+				lethal_fracture.fatal = prob(calculate_lethal_death_chance(raw_damage, armor_block, user))
 				attempted_wounds += lethal_fracture
 			else
 				attempted_wounds += fracture_type
@@ -1044,7 +1049,7 @@
 			attempted_wounds += /datum/wound/lethal/brain_penetration
 
 	if(!is_construct && (bclass in GLOB.fracture_bclasses) && owner.has_wound(/datum/wound/fracture/head))
-		var/brain_blunt_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, resistance_penalty = 12, bonus = strong_bonus ? 12 : 0)
+		var/brain_blunt_chance = calculate_crit_chance(damage_dividend, dam, resistance, armor_resistance = armor_resistance, resistance_penalty = 12, bonus = strong_bonus ? 12 : 0, skeletal_crush = is_skeletal_crush(bclass))
 		if(check_crit_threshold(damage_dividend, dam, resistance, CRIT_BRAIN_BLUNT_DIVISOR, CRIT_BRAIN_BLUNT_THRESHOLD) && prob(brain_blunt_chance) && owner.getorganslot(ORGAN_SLOT_BRAIN))
 			var/datum/wound/lethal/brain_penetration/bone_frag_wound = new /datum/wound/lethal/brain_penetration(dam)
 			bone_frag_wound.from_fracture = TRUE
@@ -1234,6 +1239,17 @@
 	if(hud_used?.zone_select)
 		hud_used.zone_select.update_limb(body_zone)
 	return .
+
+/obj/item/bodypart/proc/knock_loose_bandage(datum/wound/new_wound)
+	if(!bandage || !owner || new_wound?.bleed_rate <= 0)
+		return FALSE
+	if(!istype(new_wound, /datum/wound/dynamic/slash) && !istype(new_wound, /datum/wound/dynamic/puncture) && !istype(new_wound, /datum/wound/dynamic/gouge))
+		return FALSE
+	var/obj/item/old_bandage = bandage
+	if(!remove_bandage())
+		return FALSE
+	owner.visible_message(span_warning("[old_bandage] is torn loose from [owner]'s [name]!"), span_warning("[old_bandage] is torn loose from my [name]!"), vision_distance = 3)
+	return TRUE
 
 /obj/item/bodypart/proc/remove_bandage()
 	if(!bandage)

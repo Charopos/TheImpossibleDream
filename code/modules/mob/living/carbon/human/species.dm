@@ -1082,6 +1082,11 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 /datum/species/proc/after_equip_job(datum/job/J, mob/living/carbon/human/H)
 	return
 
+// [SURREALIS-ADD] - NEW_SPECIES: Called after jobs, advclasses and the player's virtues are applied. For species perks that must come last.
+/datum/species/proc/after_post_equipment(mob/living/carbon/human/H)
+	return
+// [/SURREALIS-ADD]
+
 /datum/species/proc/handle_chemicals(datum/reagent/chem, mob/living/carbon/human/H)
 	if(chem.type == exotic_blood)
 		H.blood_volume = min(H.blood_volume + round(chem.volume, 0.1), BLOOD_VOLUME_MAXIMUM)
@@ -1318,7 +1323,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 /datum/species/proc/harm(mob/living/carbon/human/user, mob/living/carbon/human/target, datum/martial_art/attacker_style)
 	// [SURREALIS-ADD] - VRCOMBAT
 	set waitfor = FALSE
-	if(user == target && user.cmode)
+	if(user == target && user.cmode && (user.client?.prefs?.combat_toggles & CMODE_SELF_ATTACK_BLOCK))
 		return FALSE
 	// [/SURREALIS-ADD]
 	if(HAS_TRAIT(user, TRAIT_PACIFISM))
@@ -2109,7 +2114,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		var/weakness = H.check_weakness(I, user)
 		raw_damage = Iforce * ((weakness == 0) ? 1 : weakness)
 		H.next_attack_msg.Cut()
-		actual_damage = armor_actual_damage(raw_damage, armor_block, I.d_type)
+		actual_damage = H.armor_reduced_damage(raw_damage, armor_block, I.d_type)
 		was_blunted = armor_blunts_attack(actual_damage, armor_block, bladec)
 		if(was_blunted)
 			actual_damage = ceil(actual_damage * 0.5)
@@ -2172,6 +2177,9 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 						H.emote("paincrit", TRUE)
 						playsound(H, 'sound/foley/flesh_rem.ogg', 100, TRUE, -2)
 						user.visible_message(span_notice("[user] rips [I] out of [H]'s [affecting.name]!"), span_notice("I rip [I] from [H]'s [affecting.name]."))
+					// Attacker or weapon may be gone after the sleep
+					if(QDELETED(user) || QDELETED(I))
+						return TRUE
 			I.do_special_attack_effect(user, affecting, intent, H, selzone)
 			if(user.mind)
 				user.dodgetime = (clamp(user.dodgetime - 2, 0, CLICK_CD_DODGE))
@@ -2207,13 +2215,25 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	*/
 	if(affecting.should_dismember(user.used_intent?.blade_class, actual_damage, user, selzone, armor_block, raw_damage, I) && affecting.dismember(I.damtype, user.used_intent?.blade_class, user, selzone, vorpal = I.vorpal))
 	// [/SURREALIS-EDIT]
+		// [SURREALIS-EDIT] - VRCOMBAT
+		// SURREALIS-EDIT - ORIGINAL
+		/*
 		bloody = 1
 		I.add_mob_blood(H)
 		user.update_inv_hands()
+		*/
+		if(affecting.bleeds_on_hit())
+			bloody = 1
+			I.add_mob_blood(H)
+			user.update_inv_hands()
+		// [/SURREALIS-EDIT]
 		playsound(get_turf(H), I.get_dismember_sound(), 80, TRUE)
 
 	if(((I.damtype == BRUTE) && I.force && prob(25 + (I.force * 2))))
-		if(affecting.status == BODYPART_ORGANIC)
+		// [SURREALIS-EDIT] - VRCOMBAT
+		// if(affecting.status == BODYPART_ORGANIC) // SURREALIS-EDIT - ORIGINAL
+		if(affecting.bleeds_on_hit())
+		// [/SURREALIS-EDIT]
 			I.add_mob_blood(H)	//Make the weapon bloody, not the person.
 			user.update_inv_hands()
 			if(prob(I.force * 2) || bloody)	//blood spatter!

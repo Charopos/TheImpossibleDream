@@ -137,7 +137,7 @@
 	desc = "A stick with enough fiber wrapped around the end to burn for a decent amount of time. Mind it \
 	should you choose to ford across water."
 	w_class = WEIGHT_CLASS_NORMAL
-	light_outer_range = 7
+	light_outer_range = 5
 	force = 5
 	icon = 'icons/roguetown/items/lighting.dmi'
 	icon_state = "torch"
@@ -180,6 +180,9 @@
 	. = ..()
 	if(soundloop)
 		soundloop = new(src, FALSE)
+	if(istype(loc, /obj/machinery/light/rogue/torchholder))
+		light_system = STATIC_LIGHT
+
 
 /obj/item/flashlight/flare/torch/Destroy()
 	GLOB.weather_act_upon_list -= src

@@ -20,7 +20,7 @@
 	bullet_bounce_sound = null //needs a splashing sound one day.
 	smoothing_flags = SMOOTH_EDGE
 	smoothing_groups = SMOOTH_GROUP_FLOOR_LIQUID
-	smoothing_list = SMOOTH_GROUP_FLOOR_LIQUID + SMOOTH_GROUP_FLOOR_FROZEN
+	smoothing_list = SMOOTH_GROUP_FLOOR_LIQUID + SMOOTH_GROUP_FLOOR_FROZEN + SMOOTH_GROUP_FLOOR_GRASS
 //	canSmoothWith = list(/turf/closed/mineral,/turf/closed/wall/mineral/rogue, /turf/open/floor/rogue)
 	footstep = null
 	barefootstep = null
@@ -148,7 +148,7 @@
 		if(isliving(user) && !user.is_floor_hazard_immune())
 			if(platform_atom_count > 0)
 				return
-			var/drained = get_stamina_drain(user, get_dir(src, newloc))
+			var/drained = get_stamina_drain(user, get_dir(src, newloc), TRUE)
 			// [SURREALIS-EDIT] - VRCOMBAT
 			// if(drained && !user.stamina_add(drained)) // SURREALIS-EDIT - ORIGINAL
 			if(drained && !user.stamina_add(drained, skill_used = /datum/skill/misc/swimming))
@@ -156,7 +156,7 @@
 				user.Immobilize(30)
 				addtimer(CALLBACK(user, TYPE_PROC_REF(/mob/living, Knockdown), 30), 1 SECONDS)
 
-/turf/open/water/proc/get_stamina_drain(mob/living/swimmer, travel_dir)
+/turf/open/water/proc/get_stamina_drain(mob/living/swimmer, travel_dir, grant_experience = FALSE)
 	var/const/BASE_STAM_DRAIN = 15
 	var/const/MIN_STAM_DRAIN = 2
 	var/const/STAM_PER_LEVEL = 5
@@ -194,7 +194,7 @@
 	var/abyssor_swim_bonus = HAS_TRAIT(swimmer, TRAIT_ABYSSOR_SWIM) ? 5 : 0
 	var/swimming_skill_level = swimmer.get_skill_level(/datum/skill/misc/swimming)
 	. = max(base_drain - (swimming_skill_level * STAM_PER_LEVEL) - abyssor_swim_bonus, MIN_STAM_DRAIN)
-	if(swimmer.mind)
+	if(grant_experience && swimmer.mind)
 		swimmer.mind.add_sleep_experience(/datum/skill/misc/swimming, swimmer.STAINT * xpmod)
 //	. += (swimmer.checkwornweight()*2)
 	if(!swimmer.check_armor_skill())
@@ -251,6 +251,10 @@
 		if (istype(src,/turf/open/water/bloody))
 			L.add_mob_blood(L)
 
+		// [SURREALIS-ADD] - NEW_SPECIES
+		if(L.movement_type & FLYING)
+			return
+		// [/SURREALIS-ADD]
 		if(!(L.mobility_flags & MOBILITY_STAND) || water_level == 3)
 			L.SoakMob(FULL_BODY)
 		else
@@ -441,7 +445,8 @@
 	fishing_datum = /datum/fish_source/sewer
 
 /turf/open/water/sewer/Initialize(mapload)
-	icon_state = "paving"
+	icon = 'icons/turf/roguefloor_new.dmi'
+	icon_state = "stone-paver"
 	water_color = pick("#705a43","#697043")
 	.	= ..()
 
@@ -472,6 +477,7 @@
 	fishing_datum = null
 
 /turf/open/water/swamp/Initialize(mapload)
+	icon = 'icons/turf/roguefloor_new.dmi'
 	icon_state = "dirt"
 	dir = pick(GLOB.cardinals)
 	water_color = pick("#705a43")
@@ -481,6 +487,7 @@
 	fishing_datum = null
 
 /turf/open/water/bloody/Initialize(mapload)
+	icon = 'icons/turf/roguefloor_new.dmi'
 	icon_state = "dirt"
 	dir = pick(GLOB.cardinals)
 	water_color = pick("#880808")

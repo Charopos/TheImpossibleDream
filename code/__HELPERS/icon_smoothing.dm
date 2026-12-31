@@ -146,7 +146,7 @@ DEFINE_BITFIELD(smoothing_junction, list(
 		var/turf/T = src
 		T.set_neighborlays()
 		return
-#define SET_ADJ_IN_DIR(direction, direction_flag) 	set_adj_in_dir: { 		do { 			var/turf/neighbor = get_step(src, direction); 			if(!neighbor) { 				if(smooth_border) { 					new_junction |= direction_flag; 				}; 				break set_adj_in_dir; 			}; 			if(smooth_edge && type == neighbor.type) { 				break set_adj_in_dir; 			}; 			if(smooth_obj) { 				for(var/atom/movable/thing as anything in neighbor) { 					if(!thing.anchored) { 						continue; 					}; 					if(!length(smoothing_list)) { 						if(type == thing.type) { 							new_junction |= direction_flag; 							break set_adj_in_dir; 						}; 						continue; 					}; 					var/thing_smoothing_groups = thing.smoothing_groups; 					if(!length(thing_smoothing_groups)) { 						continue; 					}; 					for(var/target in smoothing_list) { 						if(smoothing_list[target] & thing_smoothing_groups[target]) { 							new_junction |= direction_flag; 							break set_adj_in_dir; 						}; 					}; 				}; 			}; 			if(!length(smoothing_list)) { 				if(type == neighbor.type) { 					new_junction |= direction_flag; 				}; 				break set_adj_in_dir; 			}; 			var/neighbor_smoothing_groups = neighbor.smoothing_groups; 			if(length(neighbor_smoothing_groups)) { 				for(var/target as anything in smoothing_list) { 					if(smoothing_list[target] & neighbor_smoothing_groups[target]) { 						;						new_junction |= direction_flag; 						break set_adj_in_dir; 					}; 				}; 			}; 			break set_adj_in_dir; 		} while(FALSE) 	}
+#define SET_ADJ_IN_DIR(direction, direction_flag) 	set_adj_in_dir: { 		do { 			var/turf/neighbor = get_step(src, direction); 			if(!neighbor) { 				if(smooth_border) { 					new_junction |= direction_flag; 				}; 				break set_adj_in_dir; 			}; 			if(smooth_edge && type == neighbor.type) { 				break set_adj_in_dir; 			}; 			if(smooth_obj) { 				for(var/atom/movable/thing as anything in neighbor) { 					if(!thing.anchored) { 						continue; 					}; 					if(!length(smoothing_list)) { 						if(type == thing.type) { 							new_junction |= direction_flag; 							break set_adj_in_dir; 						}; 						continue; 					}; 					var/thing_smoothing_groups = thing.smoothing_groups; 					if(!length(thing_smoothing_groups)) { 						continue; 					}; 					for(var/target in smoothing_list) { 						if(smoothing_list[target] & thing_smoothing_groups[target]) { 							new_junction |= direction_flag; 							break set_adj_in_dir; 						}; 					}; 				}; 			}; 			if(!length(smoothing_list)) { 				if(type == neighbor.type) { 					new_junction |= direction_flag; 				}; 				break set_adj_in_dir; 			}; 			var/neighbor_smoothing_groups = neighbor.smoothing_groups; 			if(length(neighbor_smoothing_groups)) { 				for(var/target as anything in smoothing_list) { 					if(smoothing_list[target] & neighbor_smoothing_groups[target]) { 						;						new_junction |= direction_flag; 						break set_adj_in_dir; 					}; 				}; 			}; 	 		} while(FALSE) 	}
 
 	for(var/direction as anything in GLOB.cardinals) //Cardinal case first.
 		SET_ADJ_IN_DIR(direction, direction)
@@ -325,11 +325,9 @@ DEFINE_BITFIELD(smoothing_junction, list(
 
 
 		var/turf/neighbortest = get_step(src, testing_dir) //Neighbor we're testing.
-		if(iswallturf(neighbortest))//Can't neighbor onto a wall, otherwise we would need a LOT more assets.
+		if(iswallturf(neighbortest) || !neighbortest) //Can't neighbor onto a wall, otherwise we would need a LOT more assets. 	// A neighboring turf may not have completed Initialize().
+			adjacencies["[testing_dir]"] = FALSE
 			continue
-		if(!neighbortest)
-			continue
-		// A neighboring turf may not have completed Initialize().
 		if(type == neighbortest.type)
 			adjacencies["[testing_dir]"] = FALSE
 			continue
@@ -337,8 +335,11 @@ DEFINE_BITFIELD(smoothing_junction, list(
 		neighborlay_blocked = FALSE
 		//Check for any neighborlay blockers blocking the check.
 		for(var/obj/O in contents)
-
-			if(O.blocks_neighborlays || O.flags_1&ON_BORDER_1)
+			if(O.flags_1&ON_BORDER_1)
+				adjacencies["[testing_dir]"] = FALSE
+				neighborlay_blocked = TRUE
+				break
+			if(O.blocks_neighborlays)
 				if(O.dir == testing_dir)
 					adjacencies["[testing_dir]"] = FALSE
 					neighborlay_blocked = TRUE
@@ -346,8 +347,12 @@ DEFINE_BITFIELD(smoothing_junction, list(
 			//Find any neighborlay blockers in the checked turf and see if they are facing us, in which case, block it
 		if(!neighborlay_blocked) //Skip it. Ideally we would just skip a labelled loop but there's nothing in the docs on how you DO that?
 			for(var/obj/O2 in neighbortest.contents)
-				if(O2.blocks_neighborlays  || O2.flags_1&ON_BORDER_1)
-					if(get_step(O2, GLOB.reverse_dir[O2.dir] == src))
+				if(O2.flags_1&ON_BORDER_1)
+					adjacencies["[testing_dir]"] = FALSE
+					neighborlay_blocked = TRUE
+					break
+				if(O2.blocks_neighborlays)
+					if(testing_dir == GLOB.reverse_dir[O2.dir])
 						adjacencies["[testing_dir]"] = FALSE
 						neighborlay_blocked = TRUE
 						break
